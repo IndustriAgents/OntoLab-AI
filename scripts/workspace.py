@@ -13,7 +13,27 @@ modules = json.loads((root / "registry/modules.json").read_text())
 parser = argparse.ArgumentParser()
 parser.add_argument("command", choices=["init", "check", "demo"])
 parser.add_argument("module", choices=["all", *modules], default="all", nargs="?")
+parser.add_argument("--public-data", type=Path, help="Compare bundled examples with a Data checkout")
 args = parser.parse_args()
+if args.public_data:
+    public = args.public_data.resolve()
+    fixtures = {
+        "datasets/ontology-extraction/passages.jsonl": "ontology-extraction/examples/passages.jsonl",
+        "datasets/ontology-extraction/schema.json": "ontology-extraction/examples/schema.json",
+        "ontologies/industrial/motor.ttl": "question-bank/examples/motor.ttl",
+        "benchmarks/decision-making/routes.json": "question-bank/tests/routes.json",
+    }
+    for key in ("bank", "answer", "escalation"):
+        fixtures[f"datasets/question-bank/{key}.json"] = f"question-bank/examples/{key}.json"
+        fixtures[f"schemas/{key}.schema.json"] = f"question-bank/schemas/{key}.schema.json"
+    for name, copy in fixtures.items():
+        path = public / name
+        bundled = root / "modules" / copy
+        if path.resolve() != path or bundled.resolve() != bundled:
+            parser.error(f"Unexpected symlink for {name}")
+        if path.read_bytes() != bundled.read_bytes():
+            parser.error(f"Fixture mismatch: {name}")
+    print("All ten shared fixtures match.")
 data = (root / Path(os.getenv("ONTOLAB_DATA_DIR") or "../OntoLab-Data/local").expanduser()).resolve()
 if data == root or root in data.parents:
     parser.error("Choose storage outside OntoLab-AI")
@@ -38,6 +58,7 @@ for name, entry in modules.items():
              else ["node", "tests/check.cjs"])
     subprocess.run(check, cwd=folder, check=True)
     if args.command == "demo":
+        (data / "experiments" / name).mkdir(parents=True, exist_ok=True)
         run = Path(tempfile.mkdtemp(prefix="demo-", dir=data / "experiments" / name))
         result = run / "results.jsonl"
         subprocess.run([sys.executable, entry, result], cwd=folder, check=True)
