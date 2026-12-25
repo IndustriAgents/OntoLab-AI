@@ -1,0 +1,14 @@
+{
+"archaeological_sites":["archaeological","archaeology","Bronze Age","Palaeolithic","Iron Age","stone tools"],
+"transport_access":["public transportation","public transit","bus routes","metro stations","metro networks","bus network","subway"],
+"geodetic_mapping":["LiDAR","point cloud","photogrammetry","digital elevation model"],
+"industrial_robots":["robotic arm","manipulator","robotic manipulator","industrial robot","parallel robot","robotic grasping"],
+"industrial_alloys":["aluminium alloy","aluminum alloy","steel","corrosion","magnesium alloy"],
+"economics_innovation":["firm innovation","corporate innovation","innovation performance","green innovation","digital transformation"],
+"optical_imaging":["optical microscopy","microscope","fluorescence microscopy","optical imaging","holography","optical coherence"],
+"air_navigation":["aviation","airport","air transport","air traffic","flight delay"],
+"wind_climate":["wind speeds","wind speed","typhoon","tropical cyclone","hurricane","monsoon"],
+"agriculture_markets":["agricultural trade","commodity prices","agricultural prices","food prices","market integration"],
+"sunlight_power":["solar radiation","solar energy","solar irradiance","solar power"],
+"snowpack":["snow cover","snow depth","snowmelt","permafrost","snowfall","snow water equivalent"]
+}

@@ -1,0 +1,252 @@
+{
+  "settings": {
+    "date_from": "2021-01-01",
+    "date_to": "2026-01-01",
+    "rows": 20,
+    "max_pages": 3,
+    "sort": "publication_date desc",
+    "timeout": 30,
+    "attempts": 5,
+    "min_words": 100,
+    "max_words": 400,
+    "near_duplicate": 0.3,
+    "reject_terms": [
+      "patients?", "clinical\\w*", "clinics?", "hospital\\w*", "medical", "medicine", "surgery", "surgical",
+      "participants?", "respondents?", "volunteers?", "interview\\w*", "questionnaires?", "health records?",
+      "children", "infants?", "pregnan\\w*", "covid-19", "sars-cov-2"
+    ]
+  },
+  "families": [
+    {
+      "family": "wind_turbine",
+      "split": "explore",
+      "queries": ["wind turbine", "wind turbines", "wind farm"],
+      "schema": {
+        "p1": {"definition": "The subject wind turbine has the object as a physical component, such as a blade, gearbox, tower or generator.", "domain": "WindTurbine", "range": "TurbineComponent"},
+        "p2": {"definition": "The subject wind turbine or wind farm is located in or at the object place or sea area.", "domain": "WindInstallation", "range": "Location"},
+        "p3": {"definition": "The subject method is used to detect or diagnose the object fault, damage or defect of a wind turbine.", "domain": "DetectionMethod", "range": "TurbineFault"},
+        "p4": {"definition": "The subject wind turbine has the object as its stated rated power; copy only the number, without the kW or MW unit.", "domain": "WindTurbine", "range": "decimal"}
+      }
+    },
+    {
+      "family": "traffic_flow",
+      "split": "explore",
+      "queries": ["traffic flow", "traffic prediction", "traffic congestion"],
+      "schema": {
+        "p1": {"definition": "The subject model predicts or simulates the object traffic variable, such as flow, speed or density.", "domain": "TrafficModel", "range": "TrafficVariable"},
+        "p2": {"definition": "The subject model is tested on the object named traffic dataset.", "domain": "TrafficModel", "range": "TrafficDataset"},
+        "p3": {"definition": "The subject traffic data were collected on the object road or in the object city or region.", "domain": "TrafficDataset", "range": "RoadOrCity"},
+        "p4": {"definition": "The subject model contains the object algorithm or neural network module as a part.", "domain": "TrafficModel", "range": "ModelComponent"},
+        "p5": {"definition": "The subject model is stated to perform better than the object named model.", "domain": "TrafficModel", "range": "TrafficModel"}
+      }
+    },
+    {
+      "family": "coral_reef",
+      "split": "explore",
+      "queries": ["coral reef", "coral reefs", "coral bleaching"],
+      "schema": {
+        "p1": {"definition": "The subject reef is located in or at the object sea, island, country or other named area.", "domain": "CoralReef", "range": "MarineArea"},
+        "p2": {"definition": "The subject organism or group of organisms lives on, or was observed at, the object reef.", "domain": "ReefOrganism", "range": "CoralReef"},
+        "p3": {"definition": "The subject stressor is stated to cause bleaching, death or decline of the object coral.", "domain": "ReefStressor", "range": "CoralTaxon"},
+        "p4": {"definition": "The subject reef organism eats or grazes on the object organism.", "domain": "ReefOrganism", "range": "FoodOrganism"}
+      }
+    },
+    {
+      "family": "soil_erosion",
+      "split": "explore",
+      "queries": ["soil erosion", "soil loss", "water erosion"],
+      "schema": {
+        "p1": {"definition": "The subject erosion model or equation was applied to the object watershed, region or other study area.", "domain": "ErosionModel", "range": "StudyArea"},
+        "p2": {"definition": "The subject land management or conservation practice is stated to reduce the object erosion outcome, such as soil loss, runoff or sediment yield.", "domain": "ConservationPractice", "range": "ErosionOutcome"},
+        "p3": {"definition": "The subject natural or human factor is stated to increase the object erosion outcome.", "domain": "ErosionDriver", "range": "ErosionOutcome"},
+        "p4": {"definition": "The subject area has the object as its stated mean or annual soil loss rate; copy only the number, without the unit.", "domain": "StudyArea", "range": "decimal"}
+      }
+    },
+    {
+      "family": "microplastics",
+      "split": "explore",
+      "queries": ["microplastics", "microplastic", "plastic debris"],
+      "schema": {
+        "p1": {"definition": "The subject plastic particles were found in the object water, sediment, soil, organism or other sampled material.", "domain": "PlasticParticle", "range": "SampledMaterial"},
+        "p2": {"definition": "The subject plastic particles are made of the object polymer.", "domain": "PlasticParticle", "range": "Polymer"},
+        "p3": {"definition": "The subject sampled material was collected in or at the object place.", "domain": "SampledMaterial", "range": "SamplingLocation"},
+        "p4": {"definition": "The subject organism was experimentally exposed to the object plastic particles.", "domain": "ExposedOrganism", "range": "PlasticParticle"},
+        "p5": {"definition": "The subject laboratory technique was used to identify or measure the object plastic particles.", "domain": "AnalyticalTechnique", "range": "PlasticParticle"}
+      }
+    },
+    {
+      "family": "lithium_battery",
+      "split": "explore",
+      "queries": ["lithium-ion battery", "lithium-ion batteries", "lithium battery", "battery"],
+      "schema": {
+        "p1": {"definition": "The subject method estimates or predicts the object battery state, such as state of charge, state of health or remaining useful life.", "domain": "EstimationMethod", "range": "BatteryState"},
+        "p2": {"definition": "The subject battery or cell uses the object as its electrode, electrolyte or separator material.", "domain": "Battery", "range": "BatteryMaterial"},
+        "p3": {"definition": "The subject method takes the object measured battery signal, such as voltage, current or temperature, as input.", "domain": "EstimationMethod", "range": "BatterySignal"},
+        "p4": {"definition": "The subject method was validated on the object named battery dataset.", "domain": "EstimationMethod", "range": "BatteryDataset"}
+      }
+    },
+    {
+      "family": "dinosaur",
+      "split": "explore",
+      "queries": ["dinosaur", "dinosaurs", "theropod", "sauropod"],
+      "schema": {
+        "p1": {"definition": "Fossils of the subject taxon were found in the object named geological formation.", "domain": "FossilTaxon", "range": "GeologicalFormation"},
+        "p2": {"definition": "The subject taxon is dated to the object geological period, epoch or age.", "domain": "FossilTaxon", "range": "GeologicalInterval"},
+        "p3": {"definition": "The subject geological formation or fossil site is located in the object country, region or other place.", "domain": "FossilLocality", "range": "GeographicPlace"},
+        "p4": {"definition": "The subject taxon is classified as a member of the object larger taxonomic group.", "domain": "FossilTaxon", "range": "Clade"},
+        "p5": {"definition": "The subject fossil specimen preserves or consists of the object skeletal part.", "domain": "FossilSpecimen", "range": "SkeletalPart"}
+      }
+    },
+    {
+      "family": "landslide",
+      "split": "explore",
+      "queries": ["landslide", "landslides", "slope stability"],
+      "schema": {
+        "p1": {"definition": "The subject landslide or group of landslides occurred in or at the object place.", "domain": "Landslide", "range": "Location"},
+        "p2": {"definition": "The subject landslide or group of landslides was triggered by the object event or process.", "domain": "Landslide", "range": "LandslideTrigger"},
+        "p3": {"definition": "The subject landslide model uses the object terrain, geological or environmental factor as input.", "domain": "LandslideModel", "range": "ConditioningFactor"},
+        "p4": {"definition": "The subject landslide model has the object as its stated area under the curve (AUC) value; copy only the number.", "domain": "LandslideModel", "range": "decimal"},
+        "p5": {"definition": "The subject landslide occurred on or in the object calendar date or year.", "domain": "Landslide", "range": "date"}
+      }
+    },
+    {
+      "family": "rice_yield",
+      "split": "explore",
+      "queries": ["rice yield", "rice production", "rice cultivars", "paddy"],
+      "schema": {
+        "p1": {"definition": "The subject rice cultivar or rice crop was grown in or at the object place.", "domain": "RiceCrop", "range": "GrowingLocation"},
+        "p2": {"definition": "The subject farming treatment or practice is stated to increase the object rice yield or yield-related trait.", "domain": "AgronomicTreatment", "range": "RiceTrait"},
+        "p3": {"definition": "The subject stress, such as heat, salinity or a pest, is stated to reduce the object rice yield or yield-related trait.", "domain": "CropStress", "range": "RiceTrait"},
+        "p4": {"definition": "The subject farming treatment includes application of the object fertilizer or soil amendment.", "domain": "AgronomicTreatment", "range": "Fertilizer"}
+      }
+    },
+    {
+      "family": "reinforced_concrete",
+      "split": "explore",
+      "queries": ["reinforced concrete", "concrete beams", "concrete columns"],
+      "schema": {
+        "p1": {"definition": "The subject concrete member or mix contains the object bar, fiber or other reinforcing material.", "domain": "ConcreteElement", "range": "ReinforcingMaterial"},
+        "p2": {"definition": "The subject concrete member or mix was subjected to the object load or mechanical test.", "domain": "ConcreteElement", "range": "LoadingTest"},
+        "p3": {"definition": "The subject concrete member or mix showed the object failure mode or type of damage.", "domain": "ConcreteElement", "range": "FailureMode"},
+        "p4": {"definition": "The subject reinforcing material is stated to improve the object mechanical property of concrete, such as compressive strength or ductility.", "domain": "ReinforcingMaterial", "range": "MechanicalProperty"},
+        "p5": {"definition": "The object is the stated number of tested specimens of the subject concrete member or mix; copy only the number as written.", "domain": "ConcreteElement", "range": "integer"}
+      }
+    },
+    {
+      "family": "wastewater_treatment",
+      "split": "confirm",
+      "queries": ["wastewater treatment", "wastewater", "activated sludge"],
+      "schema": {
+        "p1": {"definition": "The subject treatment process or material removes the object pollutant from wastewater.", "domain": "TreatmentProcess", "range": "Pollutant"},
+        "p2": {"definition": "The subject wastewater treatment plant is located in or at the object place.", "domain": "TreatmentPlant", "range": "Location"},
+        "p3": {"definition": "The subject treatment process uses the object microorganism, adsorbent, catalyst or chemical.", "domain": "TreatmentProcess", "range": "TreatmentAgent"},
+        "p4": {"definition": "The subject treatment process has the object as a stated pollutant removal efficiency in percent; copy only the number.", "domain": "TreatmentProcess", "range": "decimal"}
+      }
+    },
+    {
+      "family": "network_intrusion",
+      "split": "confirm",
+      "queries": ["intrusion detection", "network intrusion", "malware detection"],
+      "schema": {
+        "p1": {"definition": "The subject detection system or model is evaluated on the object named security dataset.", "domain": "IntrusionDetector", "range": "SecurityDataset"},
+        "p2": {"definition": "The subject detection system or model detects the object type of cyberattack or malware.", "domain": "IntrusionDetector", "range": "AttackType"},
+        "p3": {"definition": "The subject detection system or model uses the object feature selection, optimization or classification algorithm.", "domain": "IntrusionDetector", "range": "Algorithm"},
+        "p4": {"definition": "The subject detection system or model is designed to protect the object kind of network or computing environment.", "domain": "IntrusionDetector", "range": "NetworkEnvironment"},
+        "p5": {"definition": "The subject detection system or model has the object as its stated detection accuracy in percent; copy only the number.", "domain": "IntrusionDetector", "range": "decimal"}
+      }
+    },
+    {
+      "family": "glacier",
+      "split": "confirm",
+      "queries": ["glacier", "glaciers", "glacial lake", "ice sheet"],
+      "schema": {
+        "p1": {"definition": "The subject glacier or ice mass is located in the object mountain range, country or region.", "domain": "Glacier", "range": "Region"},
+        "p2": {"definition": "The subject glacier or ice mass supplies meltwater to, or flows into, the object lake, river or sea.", "domain": "Glacier", "range": "WaterBody"},
+        "p3": {"definition": "The subject glacier or ice mass was observed or measured with the object satellite, sensor or instrument.", "domain": "Glacier", "range": "ObservationInstrument"},
+        "p4": {"definition": "The subject organism lives in or on the object glacier, glacier forefield or glacier-fed habitat.", "domain": "GlacialOrganism", "range": "GlacialHabitat"},
+        "p5": {"definition": "The subject glacier or ice mass was surveyed or imaged on or in the object calendar date or year.", "domain": "Glacier", "range": "date"}
+      }
+    },
+    {
+      "family": "wildfire",
+      "split": "confirm",
+      "queries": ["forest fire", "wildfire", "wildfires", "fire severity"],
+      "schema": {
+        "p1": {"definition": "The subject wildfire or group of wildfires occurred in or at the object place.", "domain": "Wildfire", "range": "Location"},
+        "p2": {"definition": "The subject wildfire or group of wildfires burned the object vegetation type or plant species.", "domain": "Wildfire", "range": "Vegetation"},
+        "p3": {"definition": "The subject weather, fuel, terrain or human factor is stated to increase the object fire outcome, such as ignition, spread, severity or burned area.", "domain": "FireDriver", "range": "FireOutcome"},
+        "p4": {"definition": "The subject fire detection or prediction model uses the object sensor data, imagery or environmental variable as input.", "domain": "FireModel", "range": "FireModelInput"}
+      }
+    },
+    {
+      "family": "groundwater",
+      "split": "confirm",
+      "queries": ["groundwater", "aquifer", "groundwater quality"],
+      "schema": {
+        "p1": {"definition": "The subject aquifer or groundwater body is located in or beneath the object place.", "domain": "GroundwaterBody", "range": "Location"},
+        "p2": {"definition": "The subject aquifer or groundwater body contains the object as a stated contaminant.", "domain": "GroundwaterBody", "range": "Contaminant"},
+        "p3": {"definition": "The subject activity, rock or other source is stated to release the object contaminant into groundwater.", "domain": "ContaminationSource", "range": "Contaminant"},
+        "p4": {"definition": "The subject aquifer or groundwater body is used for the object purpose, such as irrigation or drinking.", "domain": "GroundwaterBody", "range": "WaterUse"},
+        "p5": {"definition": "The subject aquifer or groundwater body is recharged by the object water source or process.", "domain": "GroundwaterBody", "range": "RechargeSource"}
+      }
+    },
+    {
+      "family": "honey_bee",
+      "split": "confirm",
+      "queries": ["honey bee", "honey bees", "honeybee", "Apis mellifera"],
+      "schema": {
+        "p1": {"definition": "The subject virus, mite or other parasite or pathogen infects or infests the object bees.", "domain": "BeeParasite", "range": "BeeGroup"},
+        "p2": {"definition": "The subject bees collect nectar or pollen from, or visit, the object plant.", "domain": "BeeGroup", "range": "ForagePlant"},
+        "p3": {"definition": "The subject pesticide or other chemical is stated to impair the object bee trait, such as survival, learning or foraging.", "domain": "Agrochemical", "range": "BeeTrait"},
+        "p4": {"definition": "The subject bees or colonies were kept or sampled in or at the object place.", "domain": "BeeGroup", "range": "ApiaryLocation"}
+      }
+    },
+    {
+      "family": "neolithic_archaeology",
+      "split": "confirm",
+      "queries": ["Neolithic", "Bronze Age", "Mesolithic"],
+      "schema": {
+        "p1": {"definition": "The subject archaeological site is located in the object country, region or other place.", "domain": "ArchaeologicalSite", "range": "GeographicPlace"},
+        "p2": {"definition": "The subject archaeological site is assigned to the object named culture or archaeological period.", "domain": "ArchaeologicalSite", "range": "CultureOrPeriod"},
+        "p3": {"definition": "The subject artifact, structure or biological remains were found at the object archaeological site.", "domain": "ArchaeologicalFind", "range": "ArchaeologicalSite"},
+        "p4": {"definition": "The subject artifact or structure is made of the object material.", "domain": "ArchaeologicalFind", "range": "RawMaterial"},
+        "p5": {"definition": "The subject archaeological site has the object as its stated numerical age or date range; copy the full expression, including any BC, BCE or BP label.", "domain": "ArchaeologicalSite", "range": "string"}
+      }
+    },
+    {
+      "family": "shark",
+      "split": "confirm",
+      "queries": ["shark", "sharks", "elasmobranch"],
+      "schema": {
+        "p1": {"definition": "The subject shark or ray species or group occurs in, or was recorded at, the object sea area or place.", "domain": "Elasmobranch", "range": "MarineArea"},
+        "p2": {"definition": "The subject shark or ray species or group eats the object prey.", "domain": "Elasmobranch", "range": "Prey"},
+        "p3": {"definition": "The subject shark or ray species or group was tracked, counted or observed with the object device or survey method.", "domain": "Elasmobranch", "range": "ObservationMethod"},
+        "p4": {"definition": "The subject shark or ray species or group is caught by the object fishery or fishing gear.", "domain": "Elasmobranch", "range": "FisheryOrGear"},
+        "p5": {"definition": "The subject shark or ray species or group was recorded at the object water depth in metres; copy only the number.", "domain": "Elasmobranch", "range": "decimal"}
+      }
+    },
+    {
+      "family": "mobile_robot",
+      "split": "confirm",
+      "queries": ["mobile robot", "mobile robots", "path planning", "robot navigation"],
+      "schema": {
+        "p1": {"definition": "The subject robot or vehicle uses the object algorithm to plan its path, navigate or control its motion.", "domain": "MobileRobot", "range": "NavigationAlgorithm"},
+        "p2": {"definition": "The subject algorithm is a modified or improved version of the object named algorithm.", "domain": "NavigationAlgorithm", "range": "NavigationAlgorithm"},
+        "p3": {"definition": "The subject robot or vehicle carries or uses the object sensor.", "domain": "MobileRobot", "range": "Sensor"},
+        "p4": {"definition": "The subject robot or vehicle operates or was tested in the object physical or simulated environment.", "domain": "MobileRobot", "range": "OperatingEnvironment"}
+      }
+    },
+    {
+      "family": "urban_heat_island",
+      "split": "confirm",
+      "queries": ["urban heat island", "urban heat", "land surface temperature"],
+      "schema": {
+        "p1": {"definition": "The subject heat island or temperature measure was studied in the object city or urban area.", "domain": "UrbanTemperature", "range": "UrbanArea"},
+        "p2": {"definition": "The subject green space, water, material or other urban feature is stated to lower the object temperature measure.", "domain": "CoolingFeature", "range": "UrbanTemperature"},
+        "p3": {"definition": "The subject land cover, building feature or human activity is stated to raise the object temperature measure.", "domain": "WarmingFactor", "range": "UrbanTemperature"},
+        "p4": {"definition": "The subject temperature measure was derived from the object satellite, sensor or data product.", "domain": "UrbanTemperature", "range": "TemperatureDataSource"},
+        "p5": {"definition": "The subject city or urban area has the object as its stated heat island intensity in degrees; copy only the number.", "domain": "UrbanArea", "range": "decimal"}
+      }
+    }
+  ]
+}

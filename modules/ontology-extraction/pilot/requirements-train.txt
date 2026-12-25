@@ -1,0 +1,8 @@
+# Only for `train` and `predict`; `preflight` and the tests need none of these.
+# Choose the torch build that matches your CUDA driver.
+torch==2.8.0
+transformers==4.57.1
+jinja2==3.1.6  # needed by apply_chat_template
+peft==0.17.1
+accelerate==1.10.1
+bitsandbytes==0.48.1
