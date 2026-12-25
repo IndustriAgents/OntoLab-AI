@@ -1,0 +1,31 @@
+{
+  "model": "jev-latest",
+  "state": "S1: Siemens manufactured M-101.\nS2: M-101 stopped after bearing damage.\nS3: Its operating temperature reached 95°C.",
+  "questions": {
+    "present": {
+      "type": "noul",
+      "instructions": "Does the passage explicitly identify the manufacturer of M-101?",
+      "criteria": {
+        "true": "A named maker is identified.",
+        "false": "No maker is identified or only service is described."
+      }
+    },
+    "covered": {
+      "type": "noul",
+      "instructions": "Is ABB or Bosch explicitly identified as the maker of M-101?",
+      "criteria": {
+        "true": "At least one listed organization is the maker.",
+        "false": "The maker is different, absent or unclear."
+      }
+    },
+    "vendor": {
+      "type": "choice",
+      "instructions": "Which organization made M-101?",
+      "criteria": {
+        "a": "ABB",
+        "b": "Bosch",
+        "other": "Neither candidate is supported"
+      }
+    }
+  }
+}

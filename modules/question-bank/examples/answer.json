@@ -1,0 +1,11 @@
+{
+  "taskId": "m1-maker",
+  "status": "supported",
+  "values": [
+    {
+      "raw": "Siemens",
+      "sentenceId": "S1",
+      "quote": "Siemens manufactured M-101."
+    }
+  ]
+}

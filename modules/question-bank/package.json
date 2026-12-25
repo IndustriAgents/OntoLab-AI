@@ -1,0 +1,11 @@
+{
+  "name": "ontolab-question-bank",
+  "private": true,
+  "scripts": {
+    "test": "node tests/check.cjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  },
+  "license": "MIT"
+}

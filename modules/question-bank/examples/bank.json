@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "ontology": "https://example.org/plant#",
+  "discovery": "Does the passage identify a motor or refer to one by an equipment identifier?",
+  "plans": [
+    {
+      "iri": "https://example.org/plant#manufacturedBy",
+      "domain": "https://example.org/plant#Motor",
+      "range": "https://example.org/plant#Manufacturer",
+      "strategy": "entity",
+      "multiple": true,
+      "source": "organization mentions and vendor aliases",
+      "presence": "Does the passage explicitly identify the manufacturer of {subject}?",
+      "coverage": "Does the candidate list contain a supported answer for the manufacturer of {subject}?",
+      "resolve": "Which candidate represents the manufacturer of {subject}? Evaluate independently when several apply.",
+      "extract": "Find all explicitly stated values for the manufacturer of {subject}. Return raw evidence or no answer.",
+      "verify": "Does the passage explicitly support {value} as the manufacturer of {subject}?",
+      "exclude": "Service, resale and installation alone do not establish manufacture."
+    },
+    {
+      "iri": "https://example.org/plant#hasFailureMode",
+      "domain": "https://example.org/plant#Motor",
+      "range": "https://example.org/plant#FailureMode",
+      "strategy": "entity",
+      "multiple": true,
+      "source": "failure names in text and tables",
+      "presence": "Does the passage explicitly identify a failure mode of {subject}?",
+      "coverage": "Does the candidate list contain a supported answer for a failure mode of {subject}?",
+      "resolve": "Which candidate represents a failure mode of {subject}? Evaluate independently when several apply.",
+      "extract": "Find all explicitly stated values for a failure mode of {subject}. Return raw evidence or no answer.",
+      "verify": "Does the passage explicitly support {value} as a failure mode of {subject}?",
+      "exclude": "Exclude hypothetical faults and other machines."
+    },
+    {
+      "iri": "https://example.org/plant#temperatureC",
+      "domain": "https://example.org/plant#Motor",
+      "range": "http://www.w3.org/2001/XMLSchema#decimal",
+      "strategy": "number",
+      "multiple": true,
+      "source": "numeric spans with temperature units",
+      "presence": "Does the passage explicitly identify a measured operating temperature of {subject}?",
+      "coverage": "Does the candidate list contain a supported answer for a measured operating temperature of {subject}?",
+      "resolve": "Which candidate represents a measured operating temperature of {subject}? Evaluate independently when several apply.",
+      "extract": "Find all explicitly stated values for a measured operating temperature of {subject}. Return raw evidence or no answer.",
+      "verify": "Does the passage explicitly support {value} as a measured operating temperature of {subject}?",
+      "exclude": "Exclude limits, forecasts and ambient temperatures. Preserve units."
+    },
+    {
+      "iri": "https://example.org/plant#isOperational",
+      "domain": "https://example.org/plant#Motor",
+      "range": "http://www.w3.org/2001/XMLSchema#boolean",
+      "strategy": "boolean",
+      "multiple": false,
+      "source": "affirmative, negative, absent, conflicting",
+      "presence": "Does the passage explicitly identify the current operating status of {subject}?",
+      "coverage": "Does the candidate list contain a supported answer for the current operating status of {subject}?",
+      "resolve": "Which candidate represents the current operating status of {subject}? Evaluate independently when several apply.",
+      "extract": "Find all explicitly stated values for the current operating status of {subject}. Return raw evidence or no answer.",
+      "verify": "Does the passage explicitly support {value} as the current operating status of {subject}?",
+      "exclude": "Past failures alone do not establish current status. Absence does not mean false."
+    }
+  ]
+}

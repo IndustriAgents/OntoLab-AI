@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+type: software
+title: OntoLab-AI
+message: "If you use OntoLab-AI in your work, please cite it and identify the release or commit you used."
+authors:
+  - name: IndustriAgents
+    website: https://github.com/IndustriAgents
+repository-code: https://github.com/IndustriAgents/OntoLab-AI
+license: MIT

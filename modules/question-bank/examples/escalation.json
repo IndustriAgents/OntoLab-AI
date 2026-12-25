@@ -1,0 +1,15 @@
+{
+  "taskId": "m1-maker",
+  "subject": "M-101",
+  "property": "https://example.org/plant#manufacturedBy",
+  "expectedRange": "https://example.org/plant#Manufacturer",
+  "reason": "missing_candidate",
+  "question": "Find all explicitly stated values for the manufacturer of M-101. Return raw evidence or no answer.",
+  "evidence": [
+    {
+      "id": "S1",
+      "text": "Siemens manufactured M-101."
+    }
+  ],
+  "instructions": "Use only evidence. Return supported, absent or ambiguous. Return exact quoted values only for supported facts."
+}

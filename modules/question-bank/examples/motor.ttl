@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/plant#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:Motor a owl:Class .
+ex:Manufacturer a owl:Class .
+ex:FailureMode a owl:Class .
+ex:manufacturedBy a owl:ObjectProperty ; rdfs:domain ex:Motor ; rdfs:range ex:Manufacturer .
+ex:hasFailureMode a owl:ObjectProperty ; rdfs:domain ex:Motor ; rdfs:range ex:FailureMode .
+ex:temperatureC a owl:DatatypeProperty ; rdfs:domain ex:Motor ; rdfs:range xsd:decimal .
+ex:isOperational a owl:DatatypeProperty ; rdfs:domain ex:Motor ; rdfs:range xsd:boolean .

@@ -1,0 +1,23 @@
+{
+  "id": "factory-v1",
+  "properties": {
+    "P17": {
+      "iri": "https://example.org/factory/P17",
+      "definition": "Organization contracted to maintain the equipment",
+      "domain": "Equipment",
+      "range": "Company"
+    },
+    "P25": {
+      "iri": "https://example.org/factory/P25",
+      "definition": "Organization that built the equipment",
+      "domain": "Equipment",
+      "range": "Company"
+    },
+    "P31": {
+      "iri": "https://example.org/factory/P31",
+      "definition": "Declared rated speed in revolutions per minute",
+      "domain": "Equipment",
+      "range": "integer"
+    }
+  }
+}

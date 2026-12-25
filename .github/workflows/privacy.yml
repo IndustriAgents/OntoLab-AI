@@ -1,0 +1,38 @@
+name: Privacy checks
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    name: Personal data check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Check introduced commits and files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            # First push to a branch or manual check. Scan from the branch point.
+            BASE_SHA=$(git merge-base HEAD origin/main)
+            if [[ "$BASE_SHA" == "$(git rev-parse HEAD)" ]]; then
+              # A root commit has no parent. An empty base scans the full history.
+              BASE_SHA=$(git rev-parse --verify --quiet HEAD^ || true)
+            fi
+          fi
+          export BASE_SHA
+          python3 -B .github/privacy_test.py
+          python3 -B .github/privacy.py
