@@ -24,6 +24,12 @@ Setup creates missing directories and installs the locked question-bank validato
 
 If you want both repositories, clone OntoLab-Data beside OntoLab-AI before setup. Otherwise setup creates the working directories itself. Storage defaults to `../OntoLab-Data/local`. To change it, export `ONTOLAB_DATA_DIR` in your shell before setup and subsequent runs. Relative paths resolve from this repository. Each demo creates a fresh directory under `experiments/<module>/`. The workspace script prints the result path.
 
+## Optional companion checks
+
+After setup, run `python3 scripts/workspace.py demo --public-data ../OntoLab-Data` to compare all ten shared files byte for byte before running the bundled demos. This option is separate from the output directory set by `ONTOLAB_DATA_DIR`. To check the routing output from the Data checkout, run `python3 scripts/check.py --routes PATH_TO_QUESTION_BANK_RESULTS_JSONL` with the printed question-bank result path.
+
+With OntoLab alone as a companion, run `npm run --silent companion -- ai ../OntoLab-AI` from OntoLab to turn the bundled motor answer into a candidate graph preview.
+
 ## Modules
 
 - [Ontology extraction](modules/ontology-extraction/README.md) validates fictional annotations and prepares supervised JSONL examples. See [preparation](modules/ontology-extraction/preprocessing/prepare.py).
