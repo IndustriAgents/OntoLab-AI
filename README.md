@@ -33,9 +33,10 @@ With OntoLab alone as a companion, run `npm run --silent companion -- ai ../Onto
 ## Modules
 
 - [Ontology extraction](modules/ontology-extraction/README.md) validates fictional annotations and prepares supervised JSONL examples. See [preparation](modules/ontology-extraction/preprocessing/prepare.py).
+- [Ontology fact checker](modules/fact-checker/README.md) turns ontology properties into questions and holds the code to train a yes/no checker for the answers. The demo loads no model.
 - [Question bank](modules/question-bank/README.md) validates schemas and evidence, then replays illustrative routing decisions. See [routing](modules/question-bank/routing/replay.py).
 
-The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. Training, production inference, ontology compilation for question banks and application integration are future work.
+The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. Production inference, ontology compilation for question banks and application integration are future work.
 
 ## Adding capabilities
 
