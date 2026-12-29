@@ -1,4 +1,5 @@
 {
+  "fact-checker": "demo.py",
   "ontology-extraction": "preprocessing/prepare.py",
   "question-bank": "routing/replay.py"
 }

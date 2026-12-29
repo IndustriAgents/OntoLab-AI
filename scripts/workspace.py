@@ -1,4 +1,4 @@
-"""Initialize local storage and exercise the two modules without provider calls."""
+"""Initialize local storage and exercise the modules without provider calls."""
 import argparse
 import hashlib
 import json
@@ -54,9 +54,10 @@ for name, entry in modules.items():
         expected, file = line.split(maxsplit=1)
         if hashlib.sha256((folder / file).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Reference file changed: {file}")
-    check = ([sys.executable, "-E", "examples/check.py"] if name == "ontology-extraction"
-             else ["node", "tests/check.cjs"])
-    subprocess.run(check, cwd=folder, check=True)
+    check = {"ontology-extraction": [sys.executable, "-E", "examples/check.py"],
+             "question-bank": ["node", "tests/check.cjs"],
+             "fact-checker": [sys.executable, "-B", "-m", "unittest", "-q", "test_fact_checker"]}
+    subprocess.run(check[name], cwd=folder, check=True)
     if args.command == "demo":
         (data / "experiments" / name).mkdir(parents=True, exist_ok=True)
         run = Path(tempfile.mkdtemp(prefix="demo-", dir=data / "experiments" / name))
