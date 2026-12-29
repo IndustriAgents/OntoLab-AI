@@ -8,6 +8,7 @@ Requires Python 3.10+; `python` below must be that version.
 - [Property-wise extraction](PROPERTY_PIPELINE.md) with automatic evidence selection and individual verification
 - [ADJUDICATION.md](ADJUDICATION.md): resolving disagreements and freezing labels
 - [TRAINING.md](TRAINING.md): QLoRA training
+- [LoRA extractor and checker](lora/README.md): schema-change training data, topic folds and a second model that checks facts
 - [Synthetic RHF feasibility study](rhf/README.md) with separate private inputs and CPU LoRA training
 - [Real scientific passages and next training experiment](science/README.md)
 - [AUTORE.md](AUTORE.md): AutoRE comparison, for future work only
