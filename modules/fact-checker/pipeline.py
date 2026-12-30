@@ -2,7 +2,7 @@
 
 python3 -B pipeline.py EXTRACTOR CHECKER PASSAGES OUT --extractor-adapter DIR --checker-adapter DIR [DIR ...]
 
-1. The extractor answers five times per passage: once plainly and four times sampled.
+1. The extractor answers four times per passage: once plainly and three times sampled.
 2. Equal facts are counted: a fact has one vote per answer that holds it.
 3. The checker scores every fact. Several adapters are averaged.
 4. A fixed rule on score and votes decides, and repeated facts are joined.
@@ -17,10 +17,10 @@ from questions import load, save
 
 HERE = Path(__file__).resolve().parent
 SAMPLE = HERE.parent / 'ontology-extraction/pilot/lora/sample.py'
-ANSWERS = 5
+ANSWERS = 4
 # Keep a fact when score + weight * votes >= cutoff. The score is the log-odds of Yes over No.
-# Chosen on training ontologies for five answers and the 14B checker. Another setup needs its own values.
-RULES = {'main': (.25, -.5), 'strict': (.75, 4.5)}
+# Chosen on training ontologies for four answers and the 14B checker. Another setup needs its own values.
+RULES = {'main': (.25, -.5), 'strict': (1., 4.5)}
 
 
 def collect(passages, sampled):
