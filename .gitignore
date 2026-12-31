@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 node_modules/
 .env*
-!.env.example
 *.safetensors
 *.pt
 *.onnx
@@ -20,6 +19,9 @@ local/
 *.bundle
 *.zip
 *.pdf
-**/experiments/*
-!**/experiments/.gitkeep
+experiments/
+.ruff_cache/
+# Data files. Only the small fictional examples belong in Git.
+*.jsonl
+!modules/*/examples/*.jsonl
 OntoLab-Data/

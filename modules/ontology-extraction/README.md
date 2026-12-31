@@ -1,11 +1,8 @@
 # Ontology extraction
 
-From the repository root, run `python3 scripts/workspace.py demo ontology-extraction` after setup. This validates fictional examples and prepares schema-conditioned JSONL targets. The example includes two distinct roles, typed values and an empty passage. No model is trained.
+- [`extractor/`](extractor/README.md) trains and runs the model that turns a passage and an ontology into facts. Training and prediction need a GPU.
+- `examples/` and `preprocessing/` hold a small offline demo.
 
-## Optional: fact extraction pilot
+From the repository root, run `python3 scripts/workspace.py demo ontology-extraction` after setup. This validates fictional examples and prepares schema-conditioned JSONL targets. The example includes two distinct roles, typed values and a passage without facts. No model is trained.
 
-The [`pilot/`](pilot/README.md) folder holds an optional pilot in which two annotators
-independently extract facts from short passages. It is not needed to use this module. It requires
-Python 3.10+ and a separate private data folder. Its data is not approved for redistribution, and
-its registry of reserved items is partial; see the [pilot README](pilot/README.md) before using
-either.
+Earlier extraction experiments were removed. They remain under the tag [`research-pilot-2026-12`](https://github.com/IndustriAgents/OntoLab-AI/tree/research-pilot-2026-12/modules/ontology-extraction/pilot).
