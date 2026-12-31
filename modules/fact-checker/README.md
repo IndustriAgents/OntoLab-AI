@@ -2,6 +2,8 @@
 
 A small trained model that reads a passage and one possible fact, and answers yes or no: does the passage support it? It checks support in the text, not whether the fact is true in the world. This is research code.
 
+The [full command](../extract-and-check/README.md) uses a checker trained on Qwen3-14B. The steps below are a separate experiment for given subjects that uses Qwen3-8B throughout:
+
 1. Fixed templates turn each ontology property into questions. No model writes them.
 2. An unchanged Qwen3-8B lists possible answers for a given subject. Wrong ones are expected.
 3. The fact checker, a LoRA adapter on the same model, scores each one. Answers above a cut-off become facts.
@@ -36,6 +38,7 @@ Passages follow `examples/passages.jsonl`. Use different ontologies for training
 ## Limits
 
 - `prepare.py` and `answers.py list` need given subjects. To find whole facts without them, use [Extract and check](../extract-and-check/README.md).
+- Training needs ontologies with at least two properties. Facts without another property, or with fewer than three possible wrong values, are skipped.
 - Wrong training examples come from the labels by rule. A fact missing from the labels can be taught as wrong.
 - Scoring counts two answers as equal when they share at least half of their words.
 

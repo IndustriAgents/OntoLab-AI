@@ -7,8 +7,6 @@ Each edit maps (schema, facts) to a new (schema, facts) for the same passage. No
   merge    two properties become an either/or one   -> their facts are combined
   reword   verb phrase written as a full sentence   -> facts unchanged
 """
-import json
-import random
 import re
 
 LITERAL = {"integer", "decimal", "date", "string", "number", "boolean"}
@@ -92,14 +90,3 @@ def merge(schema, facts, rng):
 
 
 EDITS = {"reword": reword, "permute": permute, "reverse": reverse, "remove": remove, "merge": merge}
-
-
-def apply(name, item, seed, facts=None):
-    """Same seed gives the same edit, so predictions and references can be mapped alike."""
-    rng = random.Random(f"{seed}:{name}:{item['id']}")
-    return EDITS[name](item["schema"], item["facts"] if facts is None else facts, rng)
-
-
-def load(path):
-    with open(path, encoding="utf-8") as handle:
-        return [json.loads(line) for line in handle if line.strip()]

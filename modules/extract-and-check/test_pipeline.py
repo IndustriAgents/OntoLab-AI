@@ -1,8 +1,14 @@
 """Offline tests for the rules of the full command. No model is loaded and all passages are fictional."""
+import contextlib
+import io
+from pathlib import Path
+import tempfile
 import unittest
+from unittest import mock
 
+import pipeline
 from pipeline import CHECK, SAMPLE, collect, decide
-from questions import check_chat
+from questions import check_chat, load, save
 
 
 class Pipeline(unittest.TestCase):
@@ -45,8 +51,48 @@ class Pipeline(unittest.TestCase):
         checked = [{'id': item['id'], 'score': score} for item, score in zip(items, (1., 3., 2.))]
         self.assertEqual([fact['s'] for fact in decide(cases, items, [checked])['a']], ['the pump T4', 'T9'])
 
-    def test_scripts_exist(self):
-        self.assertTrue(SAMPLE.is_file() and CHECK.is_file())
+    def test_unusable_scores_are_rejected(self):
+        found = self.collected([('pump T4', 'Orvex')], [], [], [])
+        for score in (float('nan'), float('inf')):
+            with self.assertRaises(ValueError):
+                decide(*found, [[{'id': 'f00000', 'score': score}]])
+
+    def whole_command(self, facts, error=None):
+        """Run main() with stand-ins that write the files the two model scripts would write."""
+        calls = []
+
+        def stand_in(script, *args):
+            self.assertTrue(script.is_file())
+            calls.append((script, args))
+            if script == SAMPLE:
+                self.assertEqual(args[-2:], ('--n', 3))
+                self.assertEqual([set(row) for row in load(args[1])], [{'id', 'text', 'schema'}])
+                answer = {'facts': facts, 'error': error}
+                save(args[2], [{'id': 'a', 'greedy': answer, 'samples': [answer] * 3}])
+            else:
+                save(args[4], [{'id': item['id'], 'score': 2. if item['value'] == 'Orvex' else -9.}
+                               for item in load(args[3])])
+
+        with tempfile.TemporaryDirectory() as folder:
+            source, out = Path(folder) / 'passages.jsonl', Path(folder) / 'new'
+            save(source, [{**self.PASSAGE, 'facts': [{'s': 'secret', 'p': 'p1', 'o': 'label'}]}])
+            argv = ['pipeline.py', 'E', 'C', str(source), str(out), '--extractor-adapter', 'x', '--checker-adapter', 'y', 'z']
+            with mock.patch('sys.argv', argv), mock.patch.object(pipeline, 'run', stand_in), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                pipeline.main()
+            return calls, load(out / 'facts.jsonl')
+
+    def test_whole_command(self):
+        fact = {'s': 'pump T4', 'p': 'p1', 'o': 'Orvex'}
+        calls, result = self.whole_command([fact, {**fact, 'o': 'Brenko'}])
+        self.assertEqual(result, [{'id': 'a', 'facts': [{**fact, 'votes': 4, 'score': 2.}]}])
+        self.assertEqual([(script, args[-1]) for script, args in calls[1:]], [(CHECK, 'y'), (CHECK, 'z')])
+
+    def test_no_facts_and_no_valid_answers(self):
+        calls, result = self.whole_command([])
+        self.assertEqual((len(calls), result), (1, [{'id': 'a', 'facts': []}]))
+        with self.assertRaises(SystemExit):
+            self.whole_command([], 'reply cut off')
 
 
 if __name__ == '__main__':

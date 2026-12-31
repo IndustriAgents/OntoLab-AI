@@ -30,4 +30,4 @@ for group, encoded in batches(tokenizer, items, args.batch):
         done[i] = {"id": items[i]["id"], "greedy": read(tokenizer, plain[k], items[i]),
                    "samples": [read(tokenizer, ids, items[i]) for ids in sampled[k * args.n:(k + 1) * args.n]]}
 rows.save(args.out, done)
-print("passages", len(done), "invalid samples", sum(s["error"] is not None for r in done for s in r["samples"]))
+print("passages", len(done), "invalid answers", sum(s["error"] is not None for r in done for s in [r["greedy"], *r["samples"]]))

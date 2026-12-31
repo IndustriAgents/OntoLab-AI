@@ -2,7 +2,9 @@
 import hashlib
 import json
 import random
+import tempfile
 import unittest
+from pathlib import Path
 
 import make_train
 import rows
@@ -87,6 +89,16 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual([result["relaxed"][k] for k in ("tp", "fp", "fn")], [1, 1, 2])
         self.assertEqual((result["empty_correct"], result["missing"]), (1, 1))
         self.assertAlmostEqual(score.f1([row()], predicted), result["relaxed"]["f1"])
+
+    def test_wrong_files_are_rejected(self):
+        for reference, predicted in (([row(), row()], {}), ([row()], {"other": []})):
+            with self.assertRaises(ValueError):
+                score.evaluate(reference, predicted)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "samples.jsonl"
+            rows.save(path, [{"id": "r0", "greedy": {"facts": FACTS}, "samples": []}])
+            with self.assertRaises(ValueError):
+                score.predictions(path)
 
 
 if __name__ == "__main__":

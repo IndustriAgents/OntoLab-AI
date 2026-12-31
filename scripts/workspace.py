@@ -1,4 +1,4 @@
-"""Initialize local storage and exercise the modules without provider calls."""
+"""Check the modules and run their demos without provider calls."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,7 @@ import tempfile
 root = Path(__file__).resolve().parents[1]
 modules = json.loads((root / "registry/modules.json").read_text())
 parser = argparse.ArgumentParser()
-parser.add_argument("command", choices=["init", "check", "demo"])
+parser.add_argument("command", choices=["check", "demo"])
 parser.add_argument("module", choices=["all", *modules], default="all", nargs="?")
 parser.add_argument("--public-data", type=Path, help="Compare bundled examples with a Data checkout")
 args = parser.parse_args()
@@ -41,15 +41,6 @@ for name, entry in modules.items():
     if args.module not in ("all", name):
         continue
     folder = root / "modules" / name
-    if args.command == "init":
-        for path in ["datasets/shared", "models/base", "cache", "logs", f"models/{name}",
-                     f"checkpoints/{name}", f"experiments/{name}",
-                     *(f"datasets/{name}/{stage}" for stage in
-                       ("raw", "processed", "annotated", "synthetic", "registry",
-                        "splits/train", "splits/validation", "splits/test"))]:
-            (data / path).mkdir(parents=True, exist_ok=True)
-        print("Initialized", name, "under", data)
-        continue
     for line in (folder / "SHA256SUMS").read_text().splitlines():
         expected, file = line.split(maxsplit=1)
         if hashlib.sha256((folder / file).read_bytes()).hexdigest() != expected:

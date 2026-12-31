@@ -1,4 +1,6 @@
 """Offline tests. A stand-in replaces the model."""
+import hashlib
+import json
 import unittest
 from pathlib import Path
 
@@ -24,6 +26,12 @@ class FactChecker(unittest.TestCase):
         self.assertEqual(definition(prop), 'The subject water pump is made by the object organization.')
         full = {**prop, 'definition': 'The subject is made by the object.'}
         self.assertEqual(definition(full), full['definition'])
+
+    def test_prompt_wording_is_fixed(self):
+        """Trained adapters expect these exact prompts. Change them only together with new training."""
+        case = cases(PASSAGES)[0][0]
+        wording = json.dumps([list_chat(case), check_chat(case, 'Norland')], ensure_ascii=False).encode()
+        self.assertEqual(hashlib.sha256(wording).hexdigest(), '5cb2623c817e73f469b3a72961e67afe306949d10817d145ee759c09ad71f505')
 
     def test_questions_never_hold_answers(self):
         public, answers = cases(PASSAGES)

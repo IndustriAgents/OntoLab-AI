@@ -25,6 +25,7 @@ parser.add_argument("--batch", type=int, default=8)
 parser.add_argument("--lr", type=float, default=1e-4)
 parser.add_argument("--max-steps", type=int, default=0)
 args = parser.parse_args()
+args.out.mkdir(parents=True)  # A new folder, so that a second run never overwrites the first.
 
 random.seed(args.seed)
 torch.manual_seed(args.seed)
@@ -62,7 +63,6 @@ print("longest example fits, peak GB", round(torch.cuda.max_memory_allocated() /
 optimizer.zero_grad(set_to_none=True)
 torch.manual_seed(args.seed)
 
-args.out.mkdir(parents=True, exist_ok=True)
 step, skipped, started = 0, 0, time.time()
 with open(args.out / "train.log.jsonl", "w") as log:
     for epoch in range(args.epochs):

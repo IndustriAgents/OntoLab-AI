@@ -8,7 +8,7 @@ Research code that turns text into facts for an ontology. One model proposes fac
 2. The [fact checker](modules/fact-checker/README.md), a fine-tuned Qwen3-14B, scores each proposed fact against the passage.
 3. A fixed rule combines the score with the number of answers that hold the fact, and keeps or drops it.
 
-One command runs all three steps: see [Extract and check](modules/extract-and-check/README.md) for its use, results and limits. It needs a GPU and your own trained adapters, which are not included. A person should review the facts it keeps.
+One command combines all three steps: see [Extract and check](modules/extract-and-check/README.md) for its use, results and limits. It is experimental. The complete command has been tested only with stand-ins for the models; a full GPU run is still pending. It needs your own trained adapters, which are not included. A person should review the facts it keeps.
 
 ## How the projects work together
 
@@ -28,13 +28,13 @@ make check
 make demo
 ```
 
-Setup creates missing directories and installs the locked question-bank validator. Checks and demos run offline after setup. Run one module with `python3 scripts/workspace.py demo question-bank` or `python3 scripts/workspace.py demo ontology-extraction`.
+Setup installs the locked question-bank validator. Checks and demos run offline after setup. Run one module with `python3 scripts/workspace.py demo question-bank` or `python3 scripts/workspace.py demo ontology-extraction`.
 
-If you want both repositories, clone OntoLab-Data beside OntoLab-AI before setup. Otherwise setup creates the working directories itself. Storage defaults to `../OntoLab-Data/local`. To change it, export `ONTOLAB_DATA_DIR` in your shell before setup and subsequent runs. Relative paths resolve from this repository. Each demo creates a fresh directory under `experiments/<module>/`. The workspace script prints the result path.
+If you want both repositories, clone OntoLab-Data beside OntoLab-AI before you run the demos. Demo output goes to `../OntoLab-Data/local`. To change it, run for example `export ONTOLAB_DATA_DIR=../ontolab-output` first. Relative paths resolve from this repository. Each demo creates a fresh directory under `experiments/<module>/`. The workspace script prints the result path.
 
 ## Optional companion checks
 
-After setup, run `python3 scripts/workspace.py demo --public-data ../OntoLab-Data` to compare all ten shared files byte for byte before running the bundled demos. This option is separate from the output directory set by `ONTOLAB_DATA_DIR`. To check the routing output from the Data checkout, run `python3 scripts/check.py --routes PATH_TO_QUESTION_BANK_RESULTS_JSONL` with the printed question-bank result path.
+After setup, run `python3 scripts/workspace.py demo --public-data ../OntoLab-Data` to compare all ten shared files byte for byte before running the bundled demos. This option is separate from the output directory set by `ONTOLAB_DATA_DIR`. To check the routing output, go to the OntoLab-Data folder and run `python3 scripts/check.py --routes PATH_TO_QUESTION_BANK_RESULTS_JSONL` with the printed question-bank result path.
 
 With OntoLab alone as a companion, run `npm run --silent companion -- ai ../OntoLab-AI` from OntoLab to turn the bundled motor answer into a candidate graph preview.
 
@@ -45,11 +45,11 @@ With OntoLab alone as a companion, run `npm run --silent companion -- ai ../Onto
 - [Ontology fact checker](modules/fact-checker/README.md) trains and runs the yes/no checker. Its demo loads no model.
 - [Question bank](modules/question-bank/README.md) validates schemas and evidence, then replays illustrative routing decisions. See [routing](modules/question-bank/routing/replay.py).
 
-The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. Ontology compilation for question banks and integration into the application are future work.
+The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. The OntoLab application already reads the question bank examples and schemas. Building question banks from an ontology and running the models inside the application are future work.
 
 ## Adding capabilities
 
-Keep module-specific code and tests under modules. Register the demo entry point in registry/modules.json and add a validation command in scripts/workspace.py. Create a folder when it has content. Keep trained models, private passages, answer keys and results outside the repository.
+Keep module-specific code and tests under modules. Register a demo in `registry/modules.json` and its check in `scripts/workspace.py`. Keep trained models, private passages, answer keys and results outside the repository, and review staged files before each commit.
 
 ## License and citation
 

@@ -8,6 +8,7 @@ python3 -B pipeline.py EXTRACTOR CHECKER PASSAGES OUT --extractor-adapter DIR --
 4. A fixed rule on score and votes decides, and repeated facts are joined.
 """
 import argparse
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -52,6 +53,8 @@ def decide(cases, items, runs, rule='main'):
     rated = []
     for case, item in zip(cases, items):
         score = sum(run[item['id']] for run in scores) / len(scores)
+        if not math.isfinite(score):
+            raise ValueError(f'The checker gave no usable score for {item["id"]}')
         rated.append((score + weight * item['votes'], score, case, item))
     kept = {}
     for total, score, case, item in sorted(rated, key=lambda row: -row[0]):
@@ -88,7 +91,13 @@ def main():
     given, sampled, asked, listed = (args.out / f'{name}.jsonl' for name in ('input', 'answers', 'cases', 'items'))
     save(given, passages)
     run(SAMPLE, args.extractor, given, sampled, '--adapter', args.extractor_adapter, '--n', ANSWERS - 1)
-    cases, items = collect(passages, load(sampled))
+    answers = load(sampled)
+    failed = sum(all(answer['error'] is not None for answer in [row['greedy'], *row['samples']]) for row in answers)
+    if failed and failed == len(answers):
+        raise SystemExit('The extractor gave no valid answer for any passage')
+    if failed:
+        print('Warning: no valid answer for', failed, 'of', len(answers), 'passages; they get no facts', file=sys.stderr)
+    cases, items = collect(passages, answers)
     save(asked, cases)
     save(listed, items)
     runs = []

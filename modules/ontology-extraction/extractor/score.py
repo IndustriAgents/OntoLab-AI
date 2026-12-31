@@ -108,6 +108,9 @@ def interval(values):
 
 
 def evaluate(reference, predictions):
+    ids = [r["id"] for r in reference]
+    if len(set(ids)) != len(ids) or set(predictions) - set(ids):
+        raise ValueError("reference ids must be unique and cover every prediction")
     out = {}
     families = sorted({r["family"] for r in reference})
     rng = random.Random(0)
@@ -124,7 +127,7 @@ def evaluate(reference, predictions):
     out["empty_correct"] = sum(not predictions.get(r["id"]) for r in empties)
     out["empty_total"] = len(empties)
     out["missing"] = sum(r["id"] not in predictions for r in reference)
-    out["_families"], out["_draws"] = families, draws
+    out["_draws"] = draws
     return out
 
 
@@ -145,7 +148,9 @@ def predictions(path):
     for row in rows.load(path):
         if row["id"] in out:
             raise ValueError(f"two predictions for {row['id']}")
-        out[row["id"]] = row.get("facts") or []
+        if not isinstance(row.get("facts"), list):
+            raise ValueError(f"{row['id']}: expected a list of facts, as predict.py writes")
+        out[row["id"]] = row["facts"]
     return out
 
 

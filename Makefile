@@ -1,7 +1,7 @@
-.PHONY: setup init check demo
-setup: init
+.PHONY: setup check demo
+setup:
 	npm --prefix modules/question-bank ci --ignore-scripts --no-audit --no-fund
-init demo:
+demo:
 	python3 scripts/workspace.py $@
 check:
 	python3 scripts/workspace.py $@

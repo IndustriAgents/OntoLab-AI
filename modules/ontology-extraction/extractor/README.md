@@ -19,6 +19,8 @@ One JSON object per line. `family` is the topic. Subjects and objects are copied
 {"id":"a1","family":"pumps","text":"Orvex built pump T4.","schema":{"p1":{"definition":"was built by","domain":"Pump","range":"Company"}},"facts":[{"s":"pump T4","p":"p1","o":"Orvex"}]}
 ```
 
+AI labelling returns `n`, the number of the schema line, in place of `p`. Replace it with the key of the property at that position in the schema and add the text, schema and topic before training.
+
 Keep data and outputs outside the repository. Never train on evaluation passages or their topics. That includes paraphrases, translations and other passages from the same source. These scripts do not check it.
 
 ## Train and score
@@ -27,7 +29,7 @@ Only `train.py`, `predict.py` and `sample.py` need a GPU (32 GB for training) an
 
 ```sh
 python make_train.py $D/labelled.jsonl $D/edits.train.jsonl
-python train.py $MODEL $D/edits.train.jsonl $D/extractor --seed 0
+python train.py $MODEL $D/edits.train.jsonl $D/extractor --seed 0    # needs a new folder
 python predict.py $MODEL $D/dev.input.jsonl $D/dev.pred.jsonl --adapter $D/extractor/epoch1
 python score.py $D/dev.jsonl $D/dev.pred.jsonl
 ```
