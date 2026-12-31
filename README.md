@@ -1,12 +1,20 @@
 # OntoLab-AI
 
-Run offline experiments with ontology extraction and reusable question banks. The demos use fictional examples and require no provider credentials or GPU.
+Research code that turns text into facts for an ontology. One model proposes facts and a second one checks each against the text. Offline demos with fictional examples need no GPU or provider credentials.
+
+## Extract and check facts
+
+1. The [extractor](modules/ontology-extraction/extractor/README.md), a fine-tuned Qwen3-8B, reads a passage and its ontology and answers four times.
+2. The [fact checker](modules/fact-checker/README.md), a fine-tuned Qwen3-14B, scores each proposed fact against the passage.
+3. A fixed rule combines the score with the number of answers that hold the fact, and keeps or drops it.
+
+One command runs all three steps: see [Extract and check in one run](modules/fact-checker/README.md#extract-and-check-in-one-run) for its use, results and limits. It needs a GPU and your own trained adapters, which are not included. A person should review the facts it keeps.
 
 ## How the projects work together
 
 - [OntoLab](https://github.com/IndustriAgents/OntoLab) is the application for building ontologies and reviewing extracted facts. These demos run independently and never modify an OntoLab project.
 - [OntoLab-Data](https://github.com/IndustriAgents/OntoLab-Data) publishes the example ontologies, annotations and routing cases. OntoLab-AI bundles copies so you can run it on its own. Editing a file in OntoLab-Data does not change the demo inputs.
-- **OntoLab-AI** turns the annotated passages into training examples and replays simulated routing decisions. Training a model and calling a live decision service are outside the current demos.
+- **OntoLab-AI** holds the extraction and checking code. Its demos turn annotated passages into training examples and replay simulated routing decisions. They train no model and call no live service.
 
 For example, the [motor ontology](https://github.com/IndustriAgents/OntoLab-Data/blob/main/ontologies/industrial/motor.ttl) defines a manufacturer relationship. The [example request](modules/question-bank/examples/systemone.json) names Siemens in the passage but offers ABB and Bosch as candidates. In the first [routing case](modules/question-bank/tests/routes.json), the router requests extraction of the missing value even though one candidate scores highly. The demo reports that action without calling a model.
 
@@ -32,15 +40,15 @@ With OntoLab alone as a companion, run `npm run --silent companion -- ai ../Onto
 
 ## Modules
 
-- [Ontology extraction](modules/ontology-extraction/README.md) validates fictional annotations and prepares supervised JSONL examples. See [preparation](modules/ontology-extraction/preprocessing/prepare.py).
-- [Ontology fact checker](modules/fact-checker/README.md) turns ontology properties into questions and holds the code to train a yes/no checker for the answers. The demo loads no model.
+- [Ontology extraction](modules/ontology-extraction/README.md) trains and runs the extractor. Its demo validates fictional annotations and prepares supervised JSONL examples.
+- [Ontology fact checker](modules/fact-checker/README.md) trains the yes/no checker and holds the command that extracts and checks. Its demo loads no model.
 - [Question bank](modules/question-bank/README.md) validates schemas and evidence, then replays illustrative routing decisions. See [routing](modules/question-bank/routing/replay.py).
 
-The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. Production inference, ontology compilation for question banks and application integration are future work.
+The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. Ontology compilation for question banks and integration into the application are future work.
 
 ## Adding capabilities
 
-Keep module-specific code and tests under modules. Register the demo entry point in registry/modules.json and add a validation command in scripts/workspace.py. Shared code, contracts, infrastructure and a future gateway have reserved directories. No gateway starts during setup.
+Keep module-specific code and tests under modules. Register the demo entry point in registry/modules.json and add a validation command in scripts/workspace.py. Create a folder when it has content. Keep trained models, private passages, answer keys and results outside the repository.
 
 ## License and citation
 

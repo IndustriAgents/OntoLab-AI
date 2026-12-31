@@ -35,7 +35,7 @@ Passages follow `examples/passages.jsonl`. Use different ontologies for training
 
 ## Extract and check in one run
 
-`pipeline.py` needs no given subjects. The [LoRA extractor](../ontology-extraction/pilot/lora/README.md) proposes whole facts and the checker decides which stay.
+`pipeline.py` needs no given subjects. The [extractor](../ontology-extraction/extractor/README.md) proposes whole facts and the checker decides which stay.
 
 1. The extractor answers four times per passage: once plainly and three times sampled.
 2. Equal facts are counted. A fact has one vote per answer that holds it.

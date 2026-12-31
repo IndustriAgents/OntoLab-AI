@@ -16,7 +16,7 @@ from matching import alike, same
 from questions import load, save
 
 HERE = Path(__file__).resolve().parent
-SAMPLE = HERE.parent / 'ontology-extraction/pilot/lora/sample.py'
+SAMPLE = HERE.parent / 'ontology-extraction/extractor/sample.py'
 ANSWERS = 4
 # Keep a fact when score + weight * votes >= cutoff. The score is the log-odds of Yes over No.
 # Chosen on training ontologies for four answers and the 14B checker. Another setup needs its own values.
