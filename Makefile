@@ -6,3 +6,4 @@ init demo:
 check:
 	python3 scripts/workspace.py $@
 	python3 -B -m unittest discover -s modules/ontology-extraction/extractor -q
+	python3 -B -m unittest discover -s modules/extract-and-check -q

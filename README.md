@@ -8,7 +8,7 @@ Research code that turns text into facts for an ontology. One model proposes fac
 2. The [fact checker](modules/fact-checker/README.md), a fine-tuned Qwen3-14B, scores each proposed fact against the passage.
 3. A fixed rule combines the score with the number of answers that hold the fact, and keeps or drops it.
 
-One command runs all three steps: see [Extract and check in one run](modules/fact-checker/README.md#extract-and-check-in-one-run) for its use, results and limits. It needs a GPU and your own trained adapters, which are not included. A person should review the facts it keeps.
+One command runs all three steps: see [Extract and check](modules/extract-and-check/README.md) for its use, results and limits. It needs a GPU and your own trained adapters, which are not included. A person should review the facts it keeps.
 
 ## How the projects work together
 
@@ -40,8 +40,9 @@ With OntoLab alone as a companion, run `npm run --silent companion -- ai ../Onto
 
 ## Modules
 
+- [Extract and check](modules/extract-and-check/README.md) is the full command. It uses the next two modules.
 - [Ontology extraction](modules/ontology-extraction/README.md) trains and runs the extractor. Its demo validates fictional annotations and prepares supervised JSONL examples.
-- [Ontology fact checker](modules/fact-checker/README.md) trains the yes/no checker and holds the command that extracts and checks. Its demo loads no model.
+- [Ontology fact checker](modules/fact-checker/README.md) trains and runs the yes/no checker. Its demo loads no model.
 - [Question bank](modules/question-bank/README.md) validates schemas and evidence, then replays illustrative routing decisions. See [routing](modules/question-bank/routing/replay.py).
 
 The examples and checks are preserved with their checksum manifests. Keep reference inputs stable and add new fixtures separately. Ontology compilation for question banks and integration into the application are future work.

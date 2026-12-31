@@ -8,8 +8,8 @@ Trains Qwen3-8B with LoRA to extract facts for a schema it has not seen. Experim
 | `make_train.py`, `schema_edits.py` | Training examples, with rule-made schema changes |
 | `train.py` | LoRA training |
 | `predict.py`, `sample.py` | One answer, or one plus several sampled answers |
-| `generate.py`, `rows.py`, `compact.py` | Shared model loading, data format, prompt and reply parser |
-| `relaxed.py` | Exact and relaxed scores, with intervals over topics |
+| `generate.py`, `rows.py`, `prompt_format.py` | Shared model loading, data format, prompt and reply parser |
+| `score.py` | Exact and relaxed scores, with intervals over topics |
 
 ## Data
 
@@ -29,12 +29,12 @@ Only `train.py`, `predict.py` and `sample.py` need a GPU (32 GB for training) an
 python make_train.py $D/labelled.jsonl $D/edits.train.jsonl
 python train.py $MODEL $D/edits.train.jsonl $D/extractor --seed 0
 python predict.py $MODEL $D/dev.input.jsonl $D/dev.pred.jsonl --adapter $D/extractor/epoch1
-python relaxed.py $D/dev.jsonl $D/dev.pred.jsonl
+python score.py $D/dev.jsonl $D/dev.pred.jsonl
 ```
 
 Seeds differ a lot. Compare recipes over at least three.
 
-To extract facts and check them in one command, see the [fact checker](../../fact-checker/README.md#extract-and-check-in-one-run).
+To extract facts and check them in one command, see [Extract and check](../../extract-and-check/README.md).
 
 ## Tests
 

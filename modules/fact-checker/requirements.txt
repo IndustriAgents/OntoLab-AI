@@ -1,4 +1,4 @@
-# Only for extract.py and train.py. The demo, prepare.py, score.py and the tests need none of these.
+# Only for answers.py and train.py. The demo, prepare.py, score.py and the tests need none of these.
 # Choose the torch build that matches your CUDA driver.
 torch==2.14.1
 transformers==5.27.1

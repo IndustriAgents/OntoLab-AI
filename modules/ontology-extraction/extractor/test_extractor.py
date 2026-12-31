@@ -5,9 +5,9 @@ import random
 import unittest
 
 import make_train
-import relaxed
 import rows
 import schema_edits
+import score
 
 SCHEMA = {
     "p1": {"definition": "was built by", "domain": "Pump", "range": "Company"},
@@ -82,11 +82,11 @@ class ScoreTest(unittest.TestCase):
     def test_exact_relaxed_and_missing(self):
         wrong_way = {"s": "Orvex", "p": "p1", "o": "pump T4"}
         predicted = {"r0": [{"s": "the pump T4", "p": "p1", "o": "Orvex"}, wrong_way]}
-        result = relaxed.evaluate([row(), row(1, facts=[])], predicted)
+        result = score.evaluate([row(), row(1, facts=[])], predicted)
         self.assertEqual([result["exact"][k] for k in ("tp", "fp", "fn")], [0, 2, 3])
         self.assertEqual([result["relaxed"][k] for k in ("tp", "fp", "fn")], [1, 1, 2])
         self.assertEqual((result["empty_correct"], result["missing"]), (1, 1))
-        self.assertAlmostEqual(relaxed.f1([row()], predicted), result["relaxed"]["f1"])
+        self.assertAlmostEqual(score.f1([row()], predicted), result["relaxed"]["f1"])
 
 
 if __name__ == "__main__":

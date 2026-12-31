@@ -1,7 +1,7 @@
 """Score predictions against reference facts.
 
 Usage:
-  python3 -B relaxed.py REFERENCE.jsonl PREDICTIONS.jsonl [OTHER.jsonl]
+  python3 -B score.py REFERENCE.jsonl PREDICTIONS.jsonl [OTHER.jsonl]
 
 Reference rows need id, family and facts.
 

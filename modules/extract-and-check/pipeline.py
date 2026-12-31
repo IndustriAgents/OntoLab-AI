@@ -12,11 +12,13 @@ from pathlib import Path
 import subprocess
 import sys
 
+MODULES = Path(__file__).resolve().parents[1]
+SAMPLE = MODULES / 'ontology-extraction/extractor/sample.py'
+CHECK = MODULES / 'fact-checker/answers.py'
+sys.path.insert(0, str(CHECK.parent))
 from matching import alike, same
 from questions import load, save
 
-HERE = Path(__file__).resolve().parent
-SAMPLE = HERE.parent / 'ontology-extraction/extractor/sample.py'
 ANSWERS = 4
 # Keep a fact when score + weight * votes >= cutoff. The score is the log-odds of Yes over No.
 # Chosen on training ontologies for four answers and the 14B checker. Another setup needs its own values.
@@ -92,7 +94,7 @@ def main():
     runs = []
     for number, adapter in enumerate(args.checker_adapter if items else []):
         checked = args.out / f'checked.{number}.jsonl'
-        run(HERE / 'extract.py', 'check', args.checker, asked, listed, checked, '--adapter', adapter)
+        run(CHECK, 'check', args.checker, asked, listed, checked, '--adapter', adapter)
         runs.append(load(checked))
     kept = decide(cases, items, runs, args.rule) if items else {}
     save(args.out / 'facts.jsonl', [{'id': row['id'], 'facts': kept.get(row['id'], [])} for row in passages])

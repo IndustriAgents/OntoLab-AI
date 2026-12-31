@@ -4,7 +4,7 @@ A row is {"id", "family", "text", "schema", "facts"}. Prediction never reads "fa
 """
 import json
 
-import compact
+import prompt_format
 
 
 def load(path):
@@ -18,7 +18,7 @@ def save(path, rows):
 
 
 def messages(row):
-    return compact.request(row)
+    return prompt_format.request(row)
 
 
 def prompt(tokenizer, row):
@@ -33,9 +33,9 @@ def answer(row):
         pairs = {(f["s"], f["o"]) for f in row["facts"] if f["p"] == key}
         pairs = sorted(pairs, key=lambda x: (min(text.find(x[0]), text.find(x[1])),
                                              text.find(x[0]), text.find(x[1]), x))
-        out[key] = [list(pair) for pair in pairs[:compact.MAX_PAIRS]]
+        out[key] = [list(pair) for pair in pairs[:prompt_format.MAX_PAIRS]]
     return json.dumps(out, ensure_ascii=False)
 
 
 def parse(raw, row):
-    return compact.parse(raw, row)
+    return prompt_format.parse(raw, row)

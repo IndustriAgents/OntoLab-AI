@@ -1,7 +1,7 @@
 """List possible answers with the base model, then score each one with the checker.
 
-python3 -B extract.py list MODEL CASES OUT
-python3 -B extract.py check MODEL CASES LISTS OUT [--adapter DIR]
+python3 -B answers.py list MODEL CASES OUT
+python3 -B answers.py check MODEL CASES LISTS OUT [--adapter DIR]
 """
 import argparse
 from functools import partial
