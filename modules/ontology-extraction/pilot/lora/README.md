@@ -74,6 +74,9 @@ Seeds differ a lot. Compare recipes over at least three.
 `folds.py` is a simplified version of the original split, which also shortened the fold training
 sets and varied the definitions of the held-out passages.
 
+To use this extractor with the separate fact checker and a fixed rule in one command, see
+[Extract and check in one run](../../../fact-checker/README.md#extract-and-check-in-one-run).
+
 ## Tests
 
 Run `python -m unittest test_lora` from the parent folder. It uses fictional passages and needs no GPU.
