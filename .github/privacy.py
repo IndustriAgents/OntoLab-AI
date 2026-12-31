@@ -23,7 +23,8 @@ def private(text, metadata=False):
     if b"@" not in text:
         return False
     for domain in EMAIL.findall(text.lower().replace(b"noreply@anthropic.com", b"")):
-        if domain in PERSONAL or (metadata and domain not in {
+        # A file extension can follow the address, as in name@domain.txt.
+        if any((domain + b".").startswith(known + b".") for known in PERSONAL) or (metadata and domain not in {
             b"users.noreply.github.com", b"github.com", b"example.com", b"example.org", b"example.invalid"
         }):
             return True
@@ -62,6 +63,13 @@ def scan(revs):
                 issues += 1
         if private(message, metadata=True):
             print(oid[:10].decode(), "review commit message")
+            issues += 1
+        # The object list below names each file content only once and skips content from before the range.
+        # Check every path a commit adds or changes, against each parent. A root commit lists all its files.
+        paths = git("diff-tree", "--root", "-m", "-r", "-z", "--no-commit-id", "--name-only",
+                    "--no-renames", "--diff-filter=d", oid)
+        if any(private(path) for path in paths.split(b"\0")):
+            print(oid[:10].decode(), "review path in commit")
             issues += 1
     objects = git("rev-list", "--objects", *revs)
     names = {}
