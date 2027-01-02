@@ -1,0 +1,85 @@
+#reader{display:none}
+body.reading main{display:none}
+body.reading #reader{display:block}
+#tools{display:flex;gap:6px;flex-wrap:wrap}
+#reader .toolbar{position:sticky;top:0;background:#14393b;display:flex;justify-content:center;gap:10px;padding:10px;z-index:5}
+#reader .toolbar button{font-size:14px}
+.sheet{max-width:210mm;min-height:296mm;margin:16px auto;padding:13mm 15mm 11mm;font:14px/1.49 "DejaVu Sans",Arial,sans-serif;background:white;box-shadow:0 3px 20px #132f3420;display:flex;flex-direction:column;scroll-margin-top:68px}
+.sheet .folio,.sheet .foot,.sheet .kicker,.sheet .cite{font:600 10px/1.4 "DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.065em;color:#446968}
+.sheet .folio,.sheet .foot{display:flex;justify-content:space-between;align-items:center}
+.sheet .folio{border-bottom:1px solid #bacfcc;padding-bottom:12px;margin-bottom:22px}
+.sheet .folio a{font:700 18px "DejaVu Sans",sans-serif;text-transform:none;color:#153a3c;letter-spacing:-.04em;text-decoration:none}
+.sheet .foot{margin-top:auto;border-top:1px solid #bacfcc;padding-top:12px}
+.sheet h2{font-size:32px;line-height:1.13;letter-spacing:-.05em;margin:4px 0 23px}
+.sheet h3{margin:14px 0 4px;line-height:1.25;font-size:18px;letter-spacing:-.025em}
+.sheet p{margin:6px 0 12px;max-width:none}
+.sheet .intro{font-size:17px;color:#245251}
+.sheet .hero{background:#123d40;color:white;padding:28px 30px 22px;position:relative;overflow:hidden;border-radius:4px}
+.hero:after{position:absolute;content:"";width:240px;height:240px;border:1px solid #65d8ae;box-shadow:0 0 0 24px #123d40,0 0 0 25px #5ad2a9,0 0 0 49px #123d40,0 0 0 50px #5ad2a9,0 0 0 74px #123d40,0 0 0 75px #5ad2a9;border-radius:50%;right:-154px;top:-50px}
+.hero h1{font-size:48px;line-height:1.06;margin:30px 0 18px}
+.hero p{width:75%;color:#dbf7eb;font-size:16px}
+.hero .kicker{color:#7ee5c1}
+.sheet .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stats>div{background:#edf5f2;padding:14px 16px;font-size:12px;border-radius:4px}
+.stats b{display:block;font-size:28px;color:#006a59;letter-spacing:-.04em}
+.sheet .toc{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:8px 0 20px}
+.toc a{display:flex;justify-content:space-between;gap:8px;font-size:12px;text-decoration:none;border-bottom:1px solid #dfe9e6;padding:6px 0}
+.sheet .route{display:flex;gap:24px;padding:18px 0;border-top:1px solid #d5e0dc}
+.route b{font-size:26px;color:#00775d}
+.route h3{margin-top:0}
+.route em{font-size:13px;color:#006e61}
+.sheet .callout,.sheet .take{padding:14px;background:#e9f5ef;border-left:3px solid #138467;margin:16px 0}
+.example{display:grid;grid-template-columns:1fr 3fr;padding:20px;gap:10px;background:#f3f6f5;font-size:13px}
+.study{margin-bottom:16px}
+.study h3{margin:6px 0}
+.study table{font-size:12px;font-variant-numeric:tabular-nums;margin:12px 0 8px;white-space:normal}
+.study th,.study td{padding:8px 5px}
+.study th{background:#153e40;color:#fff;font-size:11px}
+.study td:nth-child(2),.study th:nth-child(2){min-width:0}
+.study td span{font-size:11px}
+.study .points{color:#005d50;font-weight:bold;width:17%}
+.points i{display:block;background:#14a47c;height:3px;margin:3px 0 0 auto}
+.study .cite{font-size:10px;letter-spacing:.03em}
+.compact .study{font-size:13px;line-height:1.38;margin-bottom:12px}
+.compact .study td,.compact .study th{padding:5px}
+.compact .take{padding:9px 12px;margin:8px 0}
+.triples .study{font-size:12px;margin-bottom:8px}
+.triples .study table{margin:5px 0}
+.triples .study td,.triples .study th{padding:3px 5px}
+.triples .study td span{display:inline;margin-left:8px}
+.triples .study p{margin:4px 0}
+.triples .study h3{font-size:16px;margin:4px 0}
+@media screen and (max-width:700px){
+ .sheet{padding:20px 14px;min-height:0;margin:6px 0}
+ .sheet .toc{grid-template-columns:1fr}
+ .hero h1{font-size:30px}.hero:after{display:none}.hero p{width:auto}
+ .stats>div{padding:7px}.stats b{font-size:20px}
+ .paper-table{overflow:auto}.study table{min-width:535px}
+ .sheet .foot{margin-top:20px}
+}
+@page{size:A4;margin:0}
+@media print{
+ html,body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main,#reader .toolbar{display:none!important}
+ #reader{display:block!important}
+ .sheet{width:210mm;min-height:296mm;box-shadow:none;margin:0;break-before:page}
+ .sheet:first-of-type{break-before:auto}
+ tr,.sheet h3{break-inside:avoid}
+}
+.sheet.dense .study td{padding:3px 5px}
+.sheet .finding{border-top:1px solid #c4d6cf;padding:12px 0}
+.finding .gain{font-size:23px;font-weight:700;color:#006953;margin:5px 0}
+.finding .cite{margin-bottom:4px}
+.sheet .source-note{border-top:1px solid #c4d6cf;padding:8px 0;font-size:13px}
+.sheet .source-note p{margin:4px 0;font-size:11px;overflow-wrap:anywhere}
+.note{font-size:13px;color:#405c60}
+/* Text2KGBench tables */
+.sheet.night{font-size:13px;line-height:1.37}
+.sheet.night h2{margin-bottom:14px}
+.night .study table{line-height:1.23}
+.night .study td,.night .study th{padding:2.5px 4px}
+.night .study td:first-child{width:5%}
+.night .study td:nth-child(2){width:49%;font-weight:600}
+.night .study td span{font-weight:400;font-size:10px}
+.night .study .points{width:12%}
+.night .study .take{padding:9px 12px;margin:9px 0}

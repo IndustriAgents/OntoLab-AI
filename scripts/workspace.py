@@ -12,14 +12,16 @@ root = Path(__file__).resolve().parents[1]
 modules = json.loads((root / "registry/modules.json").read_text())
 parser = argparse.ArgumentParser()
 parser.add_argument("command", choices=["check", "demo"])
-parser.add_argument("module", choices=["all", *modules], default="all", nargs="?")
+parser.add_argument("module", choices=["all", "ontology-extraction", *modules], default="all", nargs="?")
 parser.add_argument("--public-data", type=Path, help="Compare bundled examples with a Data checkout")
 args = parser.parse_args()
+if args.module == "ontology-extraction":
+    args.module = "kg-extractor"
 if args.public_data:
     public = args.public_data.resolve()
     fixtures = {
-        "datasets/ontology-extraction/passages.jsonl": "ontology-extraction/examples/passages.jsonl",
-        "datasets/ontology-extraction/schema.json": "ontology-extraction/examples/schema.json",
+        "datasets/ontology-extraction/passages.jsonl": "kg-extractor/examples/passages.jsonl",
+        "datasets/ontology-extraction/schema.json": "kg-extractor/examples/schema.json",
         "ontologies/industrial/motor.ttl": "question-bank/examples/motor.ttl",
         "benchmarks/decision-making/routes.json": "question-bank/tests/routes.json",
     }
@@ -37,6 +39,10 @@ if args.public_data:
 data = (root / Path(os.getenv("ONTOLAB_DATA_DIR") or "../OntoLab-Data/local").expanduser()).resolve()
 if data == root or root in data.parents:
     parser.error("Choose storage outside OntoLab-AI")
+checks = {
+    "kg-extractor": [sys.executable, "-E", "examples/check.py"],
+    "question-bank": ["node", "tests/check.cjs"],
+}
 for name, entry in modules.items():
     if args.module not in ("all", name):
         continue
@@ -45,13 +51,11 @@ for name, entry in modules.items():
         expected, file = line.split(maxsplit=1)
         if hashlib.sha256((folder / file).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Reference file changed: {file}")
-    check = {"ontology-extraction": [sys.executable, "-E", "examples/check.py"],
-             "question-bank": ["node", "tests/check.cjs"],
-             "fact-checker": [sys.executable, "-B", "-m", "unittest", "-q", "test_fact_checker"]}
-    subprocess.run(check[name], cwd=folder, check=True)
+    subprocess.run(checks[name], cwd=folder, check=True)
     if args.command == "demo":
-        (data / "experiments" / name).mkdir(parents=True, exist_ok=True)
-        run = Path(tempfile.mkdtemp(prefix="demo-", dir=data / "experiments" / name))
+        runs = data / "experiments" / name
+        runs.mkdir(parents=True, exist_ok=True)
+        run = Path(tempfile.mkdtemp(prefix="demo-", dir=runs))
         result = run / "results.jsonl"
         subprocess.run([sys.executable, entry, result], cwd=folder, check=True)
         print(result, flush=True)

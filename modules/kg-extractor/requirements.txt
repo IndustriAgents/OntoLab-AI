@@ -1,0 +1,7 @@
+# CUDA inference and training only. Offline demos use the standard library.
+torch==2.14.1
+transformers==5.27.1
+jinja2==3.1.6  # needed by apply_chat_template
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
