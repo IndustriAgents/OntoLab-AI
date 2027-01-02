@@ -1,8 +1,0 @@
-# Only for answers.py and train.py. The demo, prepare.py, score.py and the tests need none of these.
-# Choose the torch build that matches your CUDA driver.
-torch==2.14.1
-transformers==5.27.1
-jinja2==3.1.6
-peft==0.22.0
-accelerate==1.16.0
-bitsandbytes==0.51.0

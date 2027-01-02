@@ -1,0 +1,1264 @@
+{
+  "reviewed": "2027-01-01",
+  "boards": [
+    {
+      "id": "overnight-full",
+      "scope": "Overnight",
+      "title": "Text2KGBench · 6,076 sentences",
+      "metric": "Mean F1",
+      "source": "Local runs · 2 Jan 2027 · Text2KGBench 50a3d255371b",
+      "evaluation": true,
+      "protocol": "Text2KGBench",
+      "context": "2,014 WebNLG and 4,062 TekGen inputs across 29 ontologies. OntoLab used benchmark training data. Opus used the same single-pass instructions as the tuned 8B. The archived Final experiment added three passes and a 14B checker.",
+      "action": "The canonical-label prototype and four-pass systems are archived. These scores apply only to the listed checkpoints. Some variants share predictions.",
+      "rows": [
+        {
+          "model": "OntoLab Final",
+          "method": "Calibrated · canonical · formatted",
+          "WebNLG": 63.88,
+          "TekGen": 50.54,
+          "Unfiltered": 53.11,
+          "score": 57.21
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Calibrated · canonical",
+          "WebNLG": 63.45,
+          "TekGen": 50.54,
+          "Unfiltered": 52.91,
+          "score": 56.99
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Canonical labels · formatted",
+          "WebNLG": 62.99,
+          "TekGen": 50.01,
+          "Unfiltered": 52.67,
+          "score": 56.5
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Canonical labels",
+          "WebNLG": 62.57,
+          "TekGen": 50.01,
+          "Unfiltered": 52.47,
+          "score": 56.29
+        },
+        {
+          "model": "Mixed prompt search",
+          "method": "Chose all four tuned passes · calibrated · formatted",
+          "WebNLG": 61.62,
+          "TekGen": 47.91,
+          "Unfiltered": 51.55,
+          "score": 54.77
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Calibrated · canonical · formatted",
+          "WebNLG": 61.62,
+          "TekGen": 47.91,
+          "Unfiltered": 51.55,
+          "score": 54.77
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "method": "Single pass · canonical labels",
+          "WebNLG": 60.07,
+          "TekGen": 49.45,
+          "Unfiltered": 50.28,
+          "score": 54.76
+        },
+        {
+          "model": "Mixed prompt search",
+          "method": "Chose all four tuned passes · calibrated",
+          "WebNLG": 61.23,
+          "TekGen": 47.91,
+          "Unfiltered": 51.37,
+          "score": 54.57
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Calibrated · canonical",
+          "WebNLG": 61.23,
+          "TekGen": 47.91,
+          "Unfiltered": 51.37,
+          "score": 54.57
+        },
+        {
+          "model": "OntoLab 8B (archived prototype)",
+          "method": "Single pass · canonical labels",
+          "WebNLG": 60.99,
+          "TekGen": 45.24,
+          "Unfiltered": 51.79,
+          "score": 53.11
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Canonical labels · formatted",
+          "WebNLG": 58.14,
+          "TekGen": 44.6,
+          "Unfiltered": 48.66,
+          "score": 51.37
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Canonical labels",
+          "WebNLG": 57.85,
+          "TekGen": 44.6,
+          "Unfiltered": 48.53,
+          "score": 51.23
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Mentions · formatted",
+          "WebNLG": 52.11,
+          "TekGen": 46.98,
+          "Unfiltered": 46.07,
+          "score": 49.55
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Mentions",
+          "WebNLG": 49.53,
+          "TekGen": 46.98,
+          "Unfiltered": 44.85,
+          "score": 48.26
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Mentions · formatted",
+          "WebNLG": 48.96,
+          "TekGen": 42.5,
+          "Unfiltered": 43.24,
+          "score": 45.73
+        },
+        {
+          "model": "Tuned 8B · single pass",
+          "method": "Mention-first · no checker",
+          "WebNLG": 47.61,
+          "TekGen": 42.34,
+          "Unfiltered": 43.87,
+          "score": 44.98
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Mentions",
+          "WebNLG": 46.88,
+          "TekGen": 42.5,
+          "Unfiltered": 42.26,
+          "score": 44.69
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Validation chose default settings · formatted",
+          "WebNLG": 41.28,
+          "TekGen": 34.67,
+          "Unfiltered": 29.77,
+          "score": 37.98
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Original checker · formatted",
+          "WebNLG": 41.28,
+          "TekGen": 34.67,
+          "Unfiltered": 29.77,
+          "score": 37.98
+        },
+        {
+          "model": "OntoLab Main",
+          "method": "Greedy + three samples · formatted",
+          "WebNLG": 41.25,
+          "TekGen": 32.78,
+          "Unfiltered": 29.67,
+          "score": 37.01
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Validation chose default settings",
+          "WebNLG": 38.21,
+          "TekGen": 34.44,
+          "Unfiltered": 28.52,
+          "score": 36.33
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Original checker",
+          "WebNLG": 38.21,
+          "TekGen": 34.44,
+          "Unfiltered": 28.52,
+          "score": 36.33
+        },
+        {
+          "model": "OntoLab Main",
+          "method": "Greedy + three samples",
+          "WebNLG": 38.15,
+          "TekGen": 32.53,
+          "Unfiltered": 28.39,
+          "score": 35.34
+        }
+      ]
+    },
+    {
+      "id": "overnight-pilot",
+      "scope": "Overnight",
+      "title": "Pilot · 464 sentences",
+      "metric": "Mean F1",
+      "source": "Local runs · 2 Jan 2027 · Text2KGBench 50a3d255371b",
+      "evaluation": true,
+      "protocol": "Text2KGBench",
+      "context": "The same 16 inputs per ontology are part of the full test set. Original hosted runs used a different prompt and batches of 16. The matched Opus run used one sentence at a time.",
+      "action": "Opus rose from 43.13 to 53.52 with the new prompt and batch size. Use 53.52 for the single-pass pilot comparison. Invalid or missing answers score as empty.",
+      "rows": [
+        {
+          "model": "OntoLab Final",
+          "method": "Calibrated · canonical · formatted",
+          "WebNLG": 62.73,
+          "TekGen": 49.48,
+          "Unfiltered": 52.5,
+          "score": 56.11
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Calibrated · canonical",
+          "WebNLG": 61.84,
+          "TekGen": 49.48,
+          "Unfiltered": 52.18,
+          "score": 55.66
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Canonical labels · formatted",
+          "WebNLG": 62.58,
+          "TekGen": 48.44,
+          "Unfiltered": 52.02,
+          "score": 55.51
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Canonical labels",
+          "WebNLG": 61.68,
+          "TekGen": 48.44,
+          "Unfiltered": 51.69,
+          "score": 55.06
+        },
+        {
+          "model": "Mixed prompt search",
+          "method": "Chose all four tuned passes · calibrated · formatted",
+          "WebNLG": 60.76,
+          "TekGen": 48.28,
+          "Unfiltered": 51.52,
+          "score": 54.52
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Calibrated · canonical · formatted",
+          "WebNLG": 60.76,
+          "TekGen": 48.28,
+          "Unfiltered": 51.52,
+          "score": 54.52
+        },
+        {
+          "model": "Mixed prompt search",
+          "method": "Chose all four tuned passes · calibrated",
+          "WebNLG": 60.07,
+          "TekGen": 48.28,
+          "Unfiltered": 51.27,
+          "score": 54.17
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Calibrated · canonical",
+          "WebNLG": 60.07,
+          "TekGen": 48.28,
+          "Unfiltered": 51.27,
+          "score": 54.17
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "method": "Single pass · canonical labels",
+          "WebNLG": 58.2,
+          "TekGen": 48.83,
+          "Unfiltered": 49.79,
+          "score": 53.52
+        },
+        {
+          "model": "OntoLab 8B (archived prototype)",
+          "method": "Single pass · canonical labels",
+          "WebNLG": 57.92,
+          "TekGen": 44.03,
+          "Unfiltered": 49.8,
+          "score": 50.98
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Canonical labels · formatted",
+          "WebNLG": 57.33,
+          "TekGen": 43.74,
+          "Unfiltered": 47.99,
+          "score": 50.54
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Canonical labels",
+          "WebNLG": 56.82,
+          "TekGen": 43.74,
+          "Unfiltered": 47.84,
+          "score": 50.28
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Mentions · formatted",
+          "WebNLG": 52.67,
+          "TekGen": 43.44,
+          "Unfiltered": 44.74,
+          "score": 48.06
+        },
+        {
+          "model": "Tuned 8B · adapted checker",
+          "method": "Mentions",
+          "WebNLG": 49.38,
+          "TekGen": 43.44,
+          "Unfiltered": 43.26,
+          "score": 46.41
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Mentions · formatted",
+          "WebNLG": 49.23,
+          "TekGen": 39.99,
+          "Unfiltered": 42.19,
+          "score": 44.61
+        },
+        {
+          "model": "Tuned 8B · original checker",
+          "method": "Mentions",
+          "WebNLG": 46.37,
+          "TekGen": 39.99,
+          "Unfiltered": 40.91,
+          "score": 43.18
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "method": "Earlier prompt · batches of 16",
+          "WebNLG": 47.05,
+          "TekGen": 39.21,
+          "Unfiltered": 41.18,
+          "score": 43.13
+        },
+        {
+          "model": "Tuned 8B · single pass",
+          "method": "Mention-first · no checker",
+          "WebNLG": 46.31,
+          "TekGen": 39.03,
+          "Unfiltered": 41.58,
+          "score": 42.67
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "method": "Earlier prompt · batches of 16",
+          "WebNLG": 42.21,
+          "TekGen": 37.95,
+          "Unfiltered": 37.75,
+          "score": 40.08
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "method": "Earlier prompt · batches of 16",
+          "WebNLG": 42.34,
+          "TekGen": 37.6,
+          "Unfiltered": 38.19,
+          "score": 39.97
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Validation chose default settings · formatted",
+          "WebNLG": 41.31,
+          "TekGen": 35.28,
+          "Unfiltered": 29.86,
+          "score": 38.3
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Original checker · formatted",
+          "WebNLG": 41.31,
+          "TekGen": 35.28,
+          "Unfiltered": 29.86,
+          "score": 38.3
+        },
+        {
+          "model": "OntoLab Main",
+          "method": "Greedy + three samples · formatted",
+          "WebNLG": 41.95,
+          "TekGen": 32.48,
+          "Unfiltered": 30.12,
+          "score": 37.22
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "method": "Earlier prompt · batches of 16",
+          "WebNLG": 40.3,
+          "TekGen": 33.14,
+          "Unfiltered": 35.64,
+          "score": 36.72
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Validation chose default settings",
+          "WebNLG": 37.39,
+          "TekGen": 35.1,
+          "Unfiltered": 28.28,
+          "score": 36.25
+        },
+        {
+          "model": "Original 8B · four prompts",
+          "method": "Original checker",
+          "WebNLG": 37.39,
+          "TekGen": 35.1,
+          "Unfiltered": 28.28,
+          "score": 36.25
+        },
+        {
+          "model": "OntoLab Main",
+          "method": "Greedy + three samples",
+          "WebNLG": 38.27,
+          "TekGen": 32.3,
+          "Unfiltered": 28.64,
+          "score": 35.29
+        },
+        {
+          "model": "Vicuna-13B",
+          "method": "Archived predictions",
+          "WebNLG": 29.25,
+          "TekGen": 36.77,
+          "Unfiltered": 26.98,
+          "score": 33.01
+        },
+        {
+          "model": "OntoLab Main",
+          "method": "Accepted graph only",
+          "WebNLG": 33.37,
+          "TekGen": 32.09,
+          "Unfiltered": 27.11,
+          "score": 32.73
+        },
+        {
+          "model": "GPT-6 Luna",
+          "method": "Earlier prompt · batches of 16",
+          "WebNLG": 35.81,
+          "TekGen": 26.86,
+          "Unfiltered": 29.85,
+          "score": 31.34
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "method": "Earlier prompt · batches of 16",
+          "WebNLG": 36.59,
+          "TekGen": 25.77,
+          "Unfiltered": 30.26,
+          "score": 31.18
+        }
+      ]
+    },
+    {
+      "id": "overnight-format",
+      "scope": "Overnight",
+      "title": "Batch format diagnostic",
+      "metric": "Mean F1",
+      "source": "Local runs · 2 Jan 2027 · Text2KGBench 50a3d255371b",
+      "evaluation": true,
+      "protocol": "Text2KGBench",
+      "context": "The tuned 8B received the original hosted prompt, which requested 16 records in one JSON object. The parser recovered only one of 464 records. Neither output variant matched a reference triple.",
+      "action": "Both runs are excluded from the rankings. The extractor learned a different, single-sentence list format. The interrupted GPU attempt was superseded by this complete rerun.",
+      "rows": [
+        {
+          "model": "Tuned 8B · batch of 16",
+          "method": "Original format",
+          "WebNLG": 0,
+          "TekGen": 0,
+          "Unfiltered": 0,
+          "score": 0.0
+        },
+        {
+          "model": "Tuned 8B · batch of 16",
+          "method": "Original format · formatted",
+          "WebNLG": 0,
+          "TekGen": 0,
+          "Unfiltered": 0,
+          "score": 0.0
+        }
+      ],
+      "unranked": true
+    },
+    {
+      "id": "redoc",
+      "scope": "Guided",
+      "title": "Re-DocRED · typed entities",
+      "metric": "Triple F1",
+      "source": "GrOWL-RAG · Table 1",
+      "url": "https://journals.sagepub.com/doi/pdf/10.3233/SSW250006#page=6",
+      "context": "Document relations with typed entity mentions supplied. The authors constructed an ontology for the test relation inventory. This setting skips entity discovery.",
+      "action": "Use ontology retrieval when entity mentions and types are available. Measure the effect of replacing supplied entities with predicted ones separately.",
+      "code": "https://github.com/boschresearch/growlrag_semantics2025",
+      "rows": [
+        {
+          "model": "Gemini 2.5 Flash preview 05-20",
+          "method": "GrOWL-RAG",
+          "score": 30,
+          "Precision": 32,
+          "Recall": 27,
+          "Evidence F1": 19
+        },
+        {
+          "model": "GPT-4.1",
+          "method": "GrOWL-RAG",
+          "score": 24,
+          "Precision": 37,
+          "Recall": 18,
+          "Evidence F1": 16
+        },
+        {
+          "model": "Gemini 2.5 Flash preview 05-20",
+          "method": "Few-shot prompt",
+          "score": 23,
+          "Precision": 34,
+          "Recall": 18,
+          "Evidence F1": 17
+        },
+        {
+          "model": "GPT-4.1",
+          "method": "Few-shot prompt",
+          "score": 18,
+          "Precision": 28,
+          "Recall": 13,
+          "Evidence F1": 13
+        },
+        {
+          "model": "Gemini 2.5 Flash preview 05-20",
+          "method": "Zero-shot prompt",
+          "score": 17,
+          "Precision": 25,
+          "Recall": 13,
+          "Evidence F1": 13
+        }
+      ]
+    },
+    {
+      "id": "mine",
+      "scope": "Open",
+      "title": "MINE-1 · articles",
+      "metric": "Fact recovery",
+      "source": "LMKG · Table 3",
+      "url": "https://aclanthology.org/2026.akbc-1.23.pdf#page=6",
+      "context": "Open-schema graphs for 100 articles with 15 target facts each. Retrieval and a judge measure recovery. The LMKG runs use GPT-5 as judge. Earlier systems are quoted by the paper and may differ in judging.",
+      "action": "Try enrich for coverage or fold for a smaller graph. Check unsupported facts separately. Use KGGen as an open-source baseline.",
+      "code": "https://github.com/stair-lab/kg-gen",
+      "rows": [
+        {
+          "model": "GPT-5.4-mini",
+          "method": "LMKG · enrich",
+          "score": 90.8,
+          "Origin": "LMKG study"
+        },
+        {
+          "model": "GPT-5.4-mini",
+          "method": "LMKG · fold",
+          "score": 84.87,
+          "Origin": "LMKG study"
+        },
+        {
+          "model": "GPT-4.1-mini",
+          "method": "WIKONTIC",
+          "score": 86,
+          "Origin": "Cited baseline"
+        },
+        {
+          "model": "GPT-4o",
+          "method": "WIKONTIC",
+          "score": 84,
+          "Origin": "Cited baseline"
+        },
+        {
+          "model": "KGGen",
+          "method": "Entity clustering",
+          "score": 65.41,
+          "Origin": "Cited baseline"
+        },
+        {
+          "model": "GraphRAG",
+          "method": "GraphRAG",
+          "score": 47.94,
+          "Origin": "Cited baseline"
+        },
+        {
+          "model": "OpenIE",
+          "method": "OpenIE",
+          "score": 29.29,
+          "Origin": "Cited baseline"
+        }
+      ]
+    },
+    {
+      "id": "kggen",
+      "scope": "Open",
+      "title": "KGGen · backbone study",
+      "metric": "MINE-1 score",
+      "source": "KGGen · Table 1a",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/file/2b368455e832d2b1a60bcad8c4c6481f-Paper-Conference.pdf#page=7",
+      "context": "Same extraction method with different language models. Scores are reported to whole percentage points in the original paper. Keep this study separate from later MINE-1 comparisons.",
+      "action": "Use KGGen for open extraction and clustering of related entity mentions. Check graph sparsity and entity merges alongside fact recovery.",
+      "code": "https://github.com/stair-lab/kg-gen",
+      "rows": [
+        {
+          "model": "Claude Sonnet 3.5",
+          "method": "KGGen",
+          "score": 73
+        },
+        {
+          "model": "GPT-4o",
+          "method": "KGGen",
+          "score": 66
+        },
+        {
+          "model": "Gemini 2.0 Flash",
+          "method": "KGGen",
+          "score": 44
+        }
+      ]
+    },
+    {
+      "id": "edc",
+      "scope": "Map later",
+      "title": "EDC · WebNLG",
+      "metric": "Exact F1",
+      "source": "EDC · Table 3",
+      "url": "https://aclanthology.org/2024.emnlp-main.548.pdf",
+      "context": "Open extraction followed by definition and canonicalization against a target schema. The model column identifies the open extractor. Other components can use different models. This is the EDC paper’s own WebNLG protocol.",
+      "action": "Use EDC when the full ontology is too large to prompt directly. Compare EDC+R with plain EDC to isolate one refinement round.",
+      "code": "https://github.com/clear-nus/edc",
+      "rows": [
+        {
+          "model": "GPT-4",
+          "method": "EDC",
+          "score": 75.6,
+          "Precision": 75.1,
+          "Recall": 76.5
+        },
+        {
+          "model": "GPT-3.5",
+          "method": "EDC",
+          "score": 71.3,
+          "Precision": 70.8,
+          "Recall": 72.2
+        },
+        {
+          "model": "Mistral-7B",
+          "method": "EDC",
+          "score": 69.6,
+          "Precision": 69.2,
+          "Recall": 70.3
+        },
+        {
+          "model": "GPT-4",
+          "method": "EDC+R",
+          "score": 80,
+          "Precision": 79.6,
+          "Recall": 80.8
+        },
+        {
+          "model": "GPT-3.5",
+          "method": "EDC+R",
+          "score": 77.2,
+          "Precision": 76.8,
+          "Recall": 78.1
+        },
+        {
+          "model": "Mistral-7B",
+          "method": "EDC+R",
+          "score": 73.9,
+          "Precision": 73.5,
+          "Recall": 74.7
+        },
+        {
+          "model": "REGEN",
+          "method": "Published baseline",
+          "score": 72.3,
+          "Precision": 71.4,
+          "Recall": 73.8
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "scope": "Guided",
+      "title": "Climate papers · full text",
+      "metric": "Judged correct",
+      "source": "Climate KG · preprint, Table 11",
+      "url": "https://arxiv.org/pdf/2610.32725",
+      "context": "2,000 scientific publications. The reported rate is conditional on retained triples and uses model judgment. There is no measured recall here.",
+      "action": "Try evidence spans and validation for PDF workflows. Audit rejected facts and human agreement before trusting this rate.",
+      "code": "",
+      "rows": [
+        {
+          "model": "Gemini 2.5 Pro",
+          "method": "Evidence + Flash validation",
+          "score": 98.96,
+          "Retained": "23,327"
+        },
+        {
+          "model": "Gemini 2.5 Pro",
+          "method": "Without validator agent",
+          "score": 94.72,
+          "Retained": "27,900"
+        }
+      ]
+    },
+    {
+      "id": "original-dbpedia_webnlg",
+      "scope": "Guided",
+      "title": "Text2KGBench · WebNLG",
+      "metric": "Macro F1",
+      "source": "Original paper · Table 2",
+      "url": "https://arxiv.org/pdf/2308.02357",
+      "context": "Original full sentence split. The inspected repository has 2,014 reference rows. Scoring excludes properties absent from each sentence’s answer key.",
+      "action": "Use for historical replication only. Verify archived release, predictions and ID coverage first.",
+      "code": "https://github.com/cenguix/Text2KGBench/tree/50a3d255371b8817cdff70fd88459ac82b339cfe",
+      "rows": [
+        {
+          "model": "Vicuna-13B",
+          "method": "Original baseline",
+          "score": 30,
+          "Precision": 34,
+          "Recall": 27
+        },
+        {
+          "model": "Alpaca-LoRA-13B",
+          "method": "Original baseline",
+          "score": 25,
+          "Precision": 32,
+          "Recall": 23
+        }
+      ]
+    },
+    {
+      "id": "lmkg-dbpedia_webnlg",
+      "scope": "On / off",
+      "title": "LMKG · WebNLG",
+      "metric": "Macro F1",
+      "source": "LMKG · Table 2",
+      "url": "https://aclanthology.org/2026.akbc-1.23.pdf#page=6",
+      "context": "One retrieved example per sentence. The paper reports 2,014 sentences. Its ontology counts appear transposed relative to the original repository. The fixed-vocabulary metric penalizes open labels.",
+      "action": "This comparison isolates the value of prompting with the ontology for a target vocabulary. Evaluate unrestricted fact discovery separately.",
+      "code": "",
+      "rows": [
+        {
+          "model": "GPT-5.4-mini",
+          "method": "Ontology on",
+          "score": 39,
+          "Precision": 43,
+          "Recall": 36
+        },
+        {
+          "model": "GPT-5.4-mini",
+          "method": "Ontology off",
+          "score": 17,
+          "Precision": 25,
+          "Recall": 14
+        }
+      ]
+    },
+    {
+      "id": "fork-dbpedia_webnlg",
+      "scope": "Guided",
+      "title": "GitHub fork · WebNLG",
+      "metric": "Macro F1",
+      "source": "GitHub · txti, global rows",
+      "url": "https://github.com/txti/Text2KGBench/tree/594b74b1d4d5ae6000302e2a5fda0a378d51ed50",
+      "context": "Modified sentence benchmark. Values come from stored global summaries. The GPT-4o snapshot has 2,014 references. Prompt parity is unconfirmed.",
+      "action": "Inspect predictions before reusing a comparison. The 7B WebNLG file contains multiple global rows and is excluded pending clarification.",
+      "code": "",
+      "rows": [
+        {
+          "model": "Qwen2_5-32B-Instruct-Q4KM",
+          "method": "Archived run",
+          "score": 46.0,
+          "Precision": 53.0,
+          "Recall": 42.0,
+          "url": "https://github.com/txti/Text2KGBench/blob/594b74b1d4d5ae6000302e2a5fda0a378d51ed50/data/dbpedia_webnlg/baselines/Qwen2_5-32B-Instruct-Q4KM/eval_metrics/avg_eval_metrics.jsonl"
+        },
+        {
+          "model": "OpenAI-GPT-4o",
+          "method": "Archived run",
+          "score": 43.0,
+          "Precision": 52.0,
+          "Recall": 39.0,
+          "url": "https://github.com/txti/Text2KGBench/blob/594b74b1d4d5ae6000302e2a5fda0a378d51ed50/data/dbpedia_webnlg/baselines/OpenAI-GPT-4o/eval_metrics/avg_eval_metrics.jsonl"
+        },
+        {
+          "model": "qwen2.5-coder-1.5b-instruct",
+          "method": "Archived run",
+          "score": 32.0,
+          "Precision": 39.0,
+          "Recall": 28.0,
+          "url": "https://github.com/txti/Text2KGBench/blob/594b74b1d4d5ae6000302e2a5fda0a378d51ed50/data/dbpedia_webnlg/baselines/qwen2.5-coder-1.5b-instruct/eval_metrics/avg_eval_metrics.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "original-wikidata_tekgen",
+      "scope": "Guided",
+      "title": "Text2KGBench · TekGen",
+      "metric": "Macro F1",
+      "source": "Original paper · Table 2",
+      "url": "https://arxiv.org/pdf/2308.02357",
+      "context": "Original full sentence split. The inspected repository has 4,062 reference rows. Scoring excludes properties absent from each sentence’s answer key.",
+      "action": "Use for historical replication only. Verify archived release, predictions and ID coverage first.",
+      "code": "https://github.com/cenguix/Text2KGBench/tree/50a3d255371b8817cdff70fd88459ac82b339cfe",
+      "rows": [
+        {
+          "model": "Vicuna-13B",
+          "method": "Original baseline",
+          "score": 35,
+          "Precision": 38,
+          "Recall": 34
+        },
+        {
+          "model": "Alpaca-LoRA-13B",
+          "method": "Original baseline",
+          "score": 27,
+          "Precision": 32,
+          "Recall": 26
+        }
+      ]
+    },
+    {
+      "id": "lmkg-wikidata_tekgen",
+      "scope": "On / off",
+      "title": "LMKG · TekGen",
+      "metric": "Macro F1",
+      "source": "LMKG · Table 2",
+      "url": "https://aclanthology.org/2026.akbc-1.23.pdf#page=6",
+      "context": "One retrieved example per sentence. The paper reports 4,062 sentences. Its ontology counts appear transposed relative to the original repository. The fixed-vocabulary metric penalizes open labels.",
+      "action": "This comparison isolates the value of prompting with the ontology for a target vocabulary. Evaluate unrestricted fact discovery separately.",
+      "code": "",
+      "rows": [
+        {
+          "model": "GPT-5.4-mini",
+          "method": "Ontology on",
+          "score": 31,
+          "Precision": 33,
+          "Recall": 31
+        },
+        {
+          "model": "GPT-5.4-mini",
+          "method": "Ontology off",
+          "score": 8,
+          "Precision": 10,
+          "Recall": 8
+        }
+      ]
+    },
+    {
+      "id": "fork-wikidata_tekgen",
+      "scope": "Guided",
+      "title": "GitHub fork · TekGen",
+      "metric": "Macro F1",
+      "source": "GitHub · txti, global rows",
+      "url": "https://github.com/txti/Text2KGBench/tree/594b74b1d4d5ae6000302e2a5fda0a378d51ed50",
+      "context": "Modified sentence benchmark. Values come from stored global summaries. The GPT-4o snapshot has 3,276 references. Prompt parity is unconfirmed.",
+      "action": "Inspect predictions before reusing a comparison. The 7B WebNLG file contains multiple global rows and is excluded pending clarification.",
+      "code": "",
+      "rows": [
+        {
+          "model": "Qwen2_5-32B-Instruct-Q4KM",
+          "method": "Archived run",
+          "score": 17.0,
+          "Precision": 16.0,
+          "Recall": 19.0,
+          "url": "https://github.com/txti/Text2KGBench/blob/594b74b1d4d5ae6000302e2a5fda0a378d51ed50/data/wikidata_tekgen/baselines/Qwen2_5-32B-Instruct-Q4KM/eval_metrics/avg_eval_metrics.jsonl"
+        },
+        {
+          "model": "OpenAI-GPT-4o",
+          "method": "Archived run",
+          "score": 13.0,
+          "Precision": 13.0,
+          "Recall": 14.0,
+          "url": "https://github.com/txti/Text2KGBench/blob/594b74b1d4d5ae6000302e2a5fda0a378d51ed50/data/wikidata_tekgen/baselines/OpenAI-GPT-4o/eval_metrics/avg_eval_metrics.jsonl"
+        }
+      ]
+    },
+    {
+      "id": "lettria-prompt",
+      "scope": "Guided",
+      "title": "LettrIA · one-shot",
+      "metric": "Relation F1",
+      "source": "LettrIA · p. 8",
+      "url": "https://ceur-ws.org/Vol-4041/paper3.pdf#page=8",
+      "context": "Reannotated WebNLG sentences. Relation F1 covers links between entities. Literal properties are evaluated separately. The augmented setting uses synthetic training examples.",
+      "action": "Use this group for typed extraction. Compare models within the same supervision setting and inspect entity and property scores too.",
+      "code": "",
+      "rows": [
+        {
+          "model": "claude-3.5-haiku",
+          "method": "one-shot",
+          "score": 56.49,
+          "Entity F1": 57.32,
+          "Property F1": 68.36
+        },
+        {
+          "model": "claude-3.5-sonnet-v1",
+          "method": "one-shot",
+          "score": 61.82,
+          "Entity F1": 58.04,
+          "Property F1": 83.36
+        },
+        {
+          "model": "claude-3.5-sonnet-v2",
+          "method": "one-shot",
+          "score": 66.97,
+          "Entity F1": 60.59,
+          "Property F1": 86.75
+        },
+        {
+          "model": "claude-3-haiku",
+          "method": "one-shot",
+          "score": 43.89,
+          "Entity F1": 52.06,
+          "Property F1": 35.23
+        },
+        {
+          "model": "claude-3.7-sonnet",
+          "method": "one-shot",
+          "score": 66.25,
+          "Entity F1": 60.82,
+          "Property F1": 88.0
+        },
+        {
+          "model": "claude-opus-4",
+          "method": "one-shot",
+          "score": 69.44,
+          "Entity F1": 62.89,
+          "Property F1": 85.32
+        },
+        {
+          "model": "claude-sonnet-4",
+          "method": "one-shot",
+          "score": 71.26,
+          "Entity F1": 64.87,
+          "Property F1": 84.98
+        },
+        {
+          "model": "gemini-2.0-flash-lite",
+          "method": "one-shot",
+          "score": 54.56,
+          "Entity F1": 52.76,
+          "Property F1": 67.9
+        },
+        {
+          "model": "gemini-2.0-flash",
+          "method": "one-shot",
+          "score": 38.64,
+          "Entity F1": 35.39,
+          "Property F1": 41.95
+        },
+        {
+          "model": "gemini-2.5-flash-lite",
+          "method": "one-shot",
+          "score": 23.35,
+          "Entity F1": 60.14,
+          "Property F1": 49.3
+        },
+        {
+          "model": "gemini-2.5-flash",
+          "method": "one-shot",
+          "score": 60.62,
+          "Entity F1": 55.01,
+          "Property F1": 73.39
+        },
+        {
+          "model": "gemini-2.5-pro",
+          "method": "one-shot",
+          "score": 70.76,
+          "Entity F1": 65.95,
+          "Property F1": 86.27
+        },
+        {
+          "model": "gpt-4.1-2025-04-14",
+          "method": "one-shot",
+          "score": 65.65,
+          "Entity F1": 64.72,
+          "Property F1": 86.3
+        },
+        {
+          "model": "gpt-4.1-mini-2025-04-14",
+          "method": "one-shot",
+          "score": 61.14,
+          "Entity F1": 68.66,
+          "Property F1": 84.71
+        },
+        {
+          "model": "claude-3-opus",
+          "method": "one-shot",
+          "score": 66.21,
+          "Entity F1": 61.59,
+          "Property F1": 74.92
+        },
+        {
+          "model": "gpt-4.1-nano-2025-04-14",
+          "method": "one-shot",
+          "score": 19.11,
+          "Entity F1": 48.31,
+          "Property F1": 48.75
+        },
+        {
+          "model": "gpt-4o-2024-11-20",
+          "method": "one-shot",
+          "score": 60.21,
+          "Entity F1": 60.32,
+          "Property F1": 78.79
+        },
+        {
+          "model": "gpt-4o-mini-2024-07-18",
+          "method": "one-shot",
+          "score": 33.79,
+          "Entity F1": 59.51,
+          "Property F1": 50.82
+        },
+        {
+          "model": "mistral-medium-2505",
+          "method": "one-shot",
+          "score": 60.03,
+          "Entity F1": 60.95,
+          "Property F1": 56.4
+        },
+        {
+          "model": "claude-3-sonnet",
+          "method": "one-shot",
+          "score": 55.83,
+          "Entity F1": 58.69,
+          "Property F1": 72.46
+        }
+      ]
+    },
+    {
+      "id": "lettria-classic",
+      "scope": "Guided",
+      "title": "LettrIA · fine-tuned",
+      "metric": "Relation F1",
+      "source": "LettrIA · p. 8",
+      "url": "https://ceur-ws.org/Vol-4041/paper3.pdf#page=8",
+      "context": "Reannotated WebNLG sentences. Relation F1 covers links between entities. Literal properties are evaluated separately. The augmented setting uses synthetic training examples.",
+      "action": "Use this group for typed extraction. Compare models within the same supervision setting and inspect entity and property scores too.",
+      "code": "",
+      "rows": [
+        {
+          "model": "gemma-3-4b-it",
+          "method": "fine-tuned",
+          "score": 72.48,
+          "Entity F1": 82.94,
+          "Property F1": 87.99
+        },
+        {
+          "model": "gemma-3-12b-it",
+          "method": "fine-tuned",
+          "score": 79.42,
+          "Entity F1": 86.06,
+          "Property F1": 90.01
+        },
+        {
+          "model": "gemma-3-27b-it",
+          "method": "fine-tuned",
+          "score": 80.27,
+          "Entity F1": 86.8,
+          "Property F1": 90.38
+        },
+        {
+          "model": "Mistral-Small-3.2",
+          "method": "fine-tuned",
+          "score": 82.94,
+          "Entity F1": 88.37,
+          "Property F1": 93.51
+        },
+        {
+          "model": "phi-4",
+          "method": "fine-tuned",
+          "score": 63.59,
+          "Entity F1": 74.2,
+          "Property F1": 81.12
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "method": "fine-tuned",
+          "score": 70.59,
+          "Entity F1": 82.72,
+          "Property F1": 86.53
+        },
+        {
+          "model": "Qwen3-1.7B",
+          "method": "fine-tuned",
+          "score": 71.93,
+          "Entity F1": 83.02,
+          "Property F1": 86.87
+        },
+        {
+          "model": "Qwen3-4B",
+          "method": "fine-tuned",
+          "score": 77.78,
+          "Entity F1": 84.82,
+          "Property F1": 88.81
+        },
+        {
+          "model": "Qwen3-8B",
+          "method": "fine-tuned",
+          "score": 77.58,
+          "Entity F1": 85.12,
+          "Property F1": 88.75
+        },
+        {
+          "model": "Qwen3-14B",
+          "method": "fine-tuned",
+          "score": 80.67,
+          "Entity F1": 86.88,
+          "Property F1": 90.14
+        },
+        {
+          "model": "Qwen3-32B",
+          "method": "fine-tuned",
+          "score": 80.16,
+          "Entity F1": 86.77,
+          "Property F1": 90.24
+        }
+      ]
+    },
+    {
+      "id": "lettria-extended",
+      "scope": "Guided",
+      "title": "LettrIA · augmented",
+      "metric": "Relation F1",
+      "source": "LettrIA · p. 8",
+      "url": "https://ceur-ws.org/Vol-4041/paper3.pdf#page=8",
+      "context": "Reannotated WebNLG sentences. Relation F1 covers links between entities. Literal properties are evaluated separately. The augmented setting uses synthetic training examples.",
+      "action": "Use this group for typed extraction. Compare models within the same supervision setting and inspect entity and property scores too.",
+      "code": "",
+      "rows": [
+        {
+          "model": "gemma-3-4b-it",
+          "method": "augmented",
+          "score": 76.47,
+          "Entity F1": 83.29,
+          "Property F1": 90.89
+        },
+        {
+          "model": "gemma-3-12b-it",
+          "method": "augmented",
+          "score": 81.49,
+          "Entity F1": 85.92,
+          "Property F1": 93.02
+        },
+        {
+          "model": "gemma-3-27b-it",
+          "method": "augmented",
+          "score": 81.21,
+          "Entity F1": 85.88,
+          "Property F1": 92.25
+        },
+        {
+          "model": "Mistral-Small-3.2",
+          "method": "augmented",
+          "score": 83.07,
+          "Entity F1": 87.64,
+          "Property F1": 92.87
+        },
+        {
+          "model": "phi-4",
+          "method": "augmented",
+          "score": 68.1,
+          "Entity F1": 76.56,
+          "Property F1": 84.32
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "method": "augmented",
+          "score": 73.65,
+          "Entity F1": 82.38,
+          "Property F1": 89.47
+        },
+        {
+          "model": "Qwen3-1.7B",
+          "method": "augmented",
+          "score": 75.59,
+          "Entity F1": 83.03,
+          "Property F1": 89.85
+        },
+        {
+          "model": "Qwen3-4B",
+          "method": "augmented",
+          "score": 79.87,
+          "Entity F1": 84.47,
+          "Property F1": 91.94
+        },
+        {
+          "model": "Qwen3-8B",
+          "method": "augmented",
+          "score": 79.49,
+          "Entity F1": 84.12,
+          "Property F1": 91.9
+        },
+        {
+          "model": "Qwen3-14B",
+          "method": "augmented",
+          "score": 81.55,
+          "Entity F1": 86.1,
+          "Property F1": 92.27
+        },
+        {
+          "model": "Qwen3-32B",
+          "method": "augmented",
+          "score": 81.38,
+          "Entity F1": 85.21,
+          "Property F1": 91.77
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "scope": "Internal",
+      "title": "OntoLab · development",
+      "metric": "Relaxed F1",
+      "source": "OntoLab-AI · experiment notes",
+      "url": "https://github.com/IndustriAgents/OntoLab-AI/blob/360e452092f74c0c3e301f6245bbc9f5e1d6af77/modules/extract-and-check/README.md",
+      "context": "133 reused passages across 25 topics. The answer key partly used system outputs. Historical averages over five extractors, with different scoring from the public studies.",
+      "action": "Keep as development history. Evaluate the active extractor on a sealed set before making performance claims.",
+      "code": "",
+      "rows": [
+        {
+          "model": "Qwen3-8B",
+          "method": "Single pass",
+          "score": 50.5,
+          "Precision": 51.9,
+          "Recall": 49.3
+        },
+        {
+          "model": "Qwen3-8B",
+          "method": "Voting 3 of 5",
+          "score": 52.6,
+          "Precision": 58.6,
+          "Recall": 47.8
+        },
+        {
+          "model": "Qwen3-8B + 14B",
+          "method": "Main checker",
+          "score": 57.8,
+          "Precision": 55.8,
+          "Recall": 60.1
+        },
+        {
+          "model": "Qwen3-8B + 14B",
+          "method": "Strict checker",
+          "score": 59,
+          "Precision": 63.9,
+          "Recall": 54.8
+        }
+      ]
+    }
+  ]
+}

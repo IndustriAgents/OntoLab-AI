@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OntoLab · KG extraction leaderboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#142e32;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:28px 4vw}header,.line,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cdd8d7;padding-bottom:18px}strong{font-size:18px}small,.tag{font:600 12px/1.5 ui-monospace,monospace;color:#496363}
+h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.05em;line-height:1.1;margin:32px 0 12px}p{margin:8px 0 16px;max-width:86ch}
+.tabs{justify-content:flex-start;margin:22px 0 16px}button,input{font:inherit;color:inherit;background:white;border:1px solid #d5dddb;border-radius:8px;padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:#008573}button[aria-pressed=true]{background:#123d40;color:white}input{margin-left:auto;max-width:100%;width:262px}
+.grid{display:grid;grid-template-columns:275px minmax(0,1fr);gap:20px;align-items:start}
+nav{display:grid;gap:5px;max-height:720px;overflow:auto}nav button{text-align:left;padding:10px 12px}nav small{display:block;color:inherit;opacity:.85}
+article{background:white;border:1px solid #dbe3e1;border-radius:14px;padding:24px}
+h2{font-size:25px;letter-spacing:-.035em;margin:4px 0}.tag{color:#006e61;letter-spacing:.07em;text-transform:uppercase}
+a{color:#00675e;text-underline-offset:3px}aside{background:#e5f4ed;padding:14px 18px;border-radius:10px;margin:18px 0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e3ebe9;padding:12px 9px}th{color:#546868;font-size:12px}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal;min-width:176px;overflow-wrap:anywhere}
+article .scroll:has(.metrics){margin:0 -8px}.metrics th,.metrics td{padding:10px 6px}.metrics .score{min-width:80px}td span{display:block;color:#546868;font-size:13px}.score{min-width:116px;font-weight:700;color:#00655a}
+meter{display:block;width:100%;accent-color:#008573;height:10px}footer{margin-top:24px;color:#496363;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:100%}nav{display:flex;max-height:none}nav button{flex:none}input{margin:0;width:100%}article{padding:14px}}
+__REPORT_CSS__
+</style>
+<main>
+<header><strong>◈ &nbsp; OntoLab <small> / RESEARCH</small></strong><small id="stamp"></small></header>
+<h1>KG extraction leaderboard</h1>
+<div id="tools"><button id="read">Read benchmark report</button><button onclick="window.print()">Print / save PDF</button></div>
+<p>Compare systems within a group. Literature scores come from their sources. Local runs identify the benchmark and scoring protocol used.</p>
+<details><summary>Which method fits my documents?</summary>
+<p><b>No ontology</b> · Compare open graph extraction on MINE-1. Check factual support and duplicate entities before adopting a method.</p>
+<p><b>Large or changing schema</b> · Extract freely, then map to the target vocabulary. See EDC under Map later.</p>
+<p><b>Known ontology</b> · Try guided extraction with evidence spans for raw papers. If typed entities are supplied, see Re-DocRED. On / off isolates the effect of adding a schema for fixed labels.</p>
+</details>
+<details id="inbox" hidden>
+<summary></summary>
+<p id="status"></p>
+<input id="filter" type="search" aria-label="Filter unreviewed sources" placeholder="Filter by topic or source">
+<ol style="max-height:300px;overflow:auto;padding-right:14px;overflow-wrap:anywhere"></ol>
+</details>
+<div class="tabs" id="tabs"><input type="search" aria-label="Search models, methods or groups" placeholder="Search models or methods"></div>
+<div class="grid"><nav aria-label="Comparison groups"></nav><article aria-live="polite"></article></div>
+<footer>Values on a 0–100 scale · Rankings describe the selected source and protocol only. Ties share rank. Search retains original ranks. Cited baselines may differ in implementation or judge.</footer>
+</main>
+<div id="reader">
+<div class="toolbar"><button id="back">Leaderboard</button><button onclick="location.hash='p1'">Contents</button><button onclick="window.print()">Print / save PDF</button></div>
+__REPORT__
+</div>
+<script type="application/json" id="data">__CATALOG__</script>
+<script>
+function view(){
+  const reading=/^#p[0-9]+$/.test(location.hash);
+  document.body.classList.toggle('reading',reading);
+  if(reading)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  else window.scrollTo(0,0);
+}
+document.querySelector('#read').onclick=()=>{location.hash='p1'};
+document.querySelector('#back').onclick=()=>{location.hash='leaderboard'};
+window.addEventListener('hashchange',view);
+view();
+const data=JSON.parse(document.querySelector('#data').textContent);
+const boards=data.boards, tabs=document.querySelector('#tabs'), input=tabs.querySelector('input');
+const nav=document.querySelector('nav'), panel=document.querySelector('article');
+let active=boards[0].id, scope='All';
+const node=(tag,text='',cls='')=>{
+  const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;
+};
+function link(title,url){
+  const a=node('a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+const count=boards.reduce((n,b)=>n+b.rows.length,0);
+document.querySelector('#stamp').textContent=count+' RESULTS · '+boards.length+' GROUPS · LITERATURE REVIEWED '+data.reviewed;
+for(const name of ['All',...new Set(boards.map(b=>b.scope))]){
+  const button=node('button',name);
+  button.onclick=()=>{scope=name;input.value='';active='';refresh()};
+  tabs.insertBefore(button,input);
+}
+function refresh(){
+  for(const button of tabs.querySelectorAll('button'))button.setAttribute('aria-pressed',button.textContent===scope);
+  const query=input.value.toLowerCase().trim();
+  const matches=(b,r)=>[b.title,b.source,b.metric,r.model,r.method].join(' ').toLowerCase().includes(query);
+  const visible=boards.filter(b=>(scope==='All'||scope===b.scope)&&b.rows.some(r=>matches(b,r)));
+  nav.replaceChildren();panel.replaceChildren();
+  if(!visible.length){panel.append(node('p','No matches in this view. Try All or clear the search.'));return}
+  const board=visible.find(b=>b.id===active)||visible[0];active=board.id;
+  for(const b of visible){
+    const button=node('button',b.title);
+    button.append(node('small',b.metric+' · '+b.rows.filter(r=>matches(b,r)).length+' results'));
+    button.setAttribute('aria-pressed',b===board);
+    button.onclick=()=>{active=b.id;refresh();nav.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    nav.append(button);
+  }
+  const sources=node('div','','line');
+  sources.append(board.evaluation ? node('small',board.source) : link(board.source+' ↗',board.url));
+  if(board.code)sources.append(link(board.id==='mine'?'KGGen code ↗':'Repository ↗',board.code));
+  panel.append(node('div',board.scope+(board.evaluation?' / Scored predictions':' / Reported results'),'tag'),node('h2',board.title),sources,
+    node('p',board.context),node('aside',board.action));
+  const text2kg=board.protocol==='Text2KGBench';
+  if(text2kg){
+    panel.append(node('p','Mean F1 weights both datasets equally. The benchmark drops predictions whose relation is absent from the reference. Unfiltered keeps all relations.','note'));
+  }
+  const rows=[...board.rows];
+  if(!board.unranked)rows.sort((a,b)=>b.score-a.score);
+  const cols=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>!['score','model','method','url'].includes(k));
+  const box=node('div','','scroll'), table=node('table'), head=table.createTHead().insertRow();
+  for(const k of ['#','Model / method',...cols,board.metric+' ↑'])head.append(node('th',k));
+  if(board.evaluation)table.className='metrics';
+  const body=table.createTBody();
+  for(const r of rows.filter(r=>matches(board,r))){
+    const tr=body.insertRow();tr.insertCell().textContent=board.unranked?'—':rows.findIndex(x=>x.score===r.score)+1;
+    const label=tr.insertCell();label.append(r.url?link(r.model,r.url):node('b',r.model),node('span',r.method));
+    for(const k of cols)tr.insertCell().textContent=text2kg?r[k].toFixed(2):r[k]??'—';
+    const td=tr.insertCell();td.className='score';td.textContent=text2kg?r.score.toFixed(2):r.score;
+    const bar=node('meter');bar.max=100;bar.value=r.score;bar.setAttribute('aria-label',board.metric);td.append(bar);
+  }
+  box.append(table);panel.append(box);
+  if(board.evaluation&&!text2kg){
+    panel.append(node('p','Exact matches require the same subject, property and object. All predicted properties count. Negative-only families affect pooled metrics. Δ is in percentage points.','note'));
+  }
+}
+input.oninput=refresh;refresh();
+if(data.discovery){
+  const inbox=document.querySelector('#inbox'), search=inbox.querySelector('input');
+  const {items,changed,time,failures}=data.discovery;
+  inbox.hidden=false;
+  inbox.querySelector('summary').textContent='Source watch · '+items.length+' tracked · '+changed+' new or changed';
+  inbox.querySelector('p').textContent='Last scan '+time+' · Search matches include unverified and previously catalogued work. Scores remain separate. '+
+    (failures.length?'Incomplete scan · '+failures.join(', '):'');
+  function filterSources(){
+    const list=inbox.querySelector('ol');
+    list.replaceChildren();
+    for(const entry of items){
+      if(!(entry.title+' '+entry.source).toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+      const li=node('li');
+      li.append(node('small',(time===entry.seen?'NEW · ':'')+entry.source+' · '+(entry.version||'').slice(0,10)+' '),link(entry.title,entry.url));
+      list.append(li);
+    }
+  }
+  search.oninput=filterSources;filterSources();
+}
+</script></html>
